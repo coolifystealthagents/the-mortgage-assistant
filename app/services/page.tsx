@@ -27,6 +27,8 @@ const serviceIcons: Record<string, ComponentType> = {
   'closing-coordination': CalendarIcon,
   'real-estate-partner-support': PartnerIcon,
   'mortgage-marketing-support': ApprovalIcon,
+  'mortgage-appointment-coordination': CalendarIcon,
+  'mortgage-post-closing-administration': DocumentIcon,
 };
 
 const workflow = [
@@ -43,6 +45,8 @@ const decisionPaths = [
   { need: 'Closing logistics keep changing', role: 'Closing coordination support', href: '/services/closing-coordination', signal: 'Confirmations, schedules, and handoffs need one traceable logistics view.' },
   { need: 'Partner updates interrupt the day', role: 'Real estate partner support', href: '/services/real-estate-partner-support', signal: 'Approved status communication needs a consistent source and privacy check.' },
   { need: 'Content approvals are fragmented', role: 'Mortgage marketing support', href: '/services/mortgage-marketing-support', signal: 'Drafts, sources, disclosures, and final approvals separate across tools.' },
+  { need: 'Appointments keep shifting', role: 'Mortgage appointment coordination', href: '/services/mortgage-appointment-coordination', signal: 'Requests, reschedules, time zones, and meeting handoffs need one traceable owner.' },
+  { need: 'Post-closing items stay open', role: 'Post-closing document administration', href: '/services/mortgage-post-closing-administration', signal: 'Missing records and follow-up dates need a visible administrative queue after closing.' },
 ];
 
 export default function ServicesPage() {

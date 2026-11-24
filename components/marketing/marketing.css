@@ -233,6 +233,8 @@
 .mortgage-scenario-list{display:grid;grid-template-columns:1.2fr .8fr;grid-auto-flow:dense;border-top:1px solid var(--ink);border-left:1px solid var(--ink)}
 .mortgage-scenario-list article{padding:2rem;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);background:#e8dcc9}
 .mortgage-scenario-list article:first-child{grid-row:span 2;display:flex;flex-direction:column;justify-content:flex-end;background:var(--oxblood);color:#fff;min-height:380px}
+.mortgage-scenario-list-short{grid-template-columns:1fr}
+.mortgage-scenario-list-short article:first-child{grid-row:auto;min-height:0;background:#e8dcc9;color:var(--ink)}
 .mortgage-scenario-list h3{font-size:1.7rem;font-weight:500}.mortgage-scenario-list p{line-height:1.65}
 .mortgage-launch-list{counter-reset:none}
 .mortgage-launch-list li{grid-template-columns:64px 1fr;gap:1.5rem}

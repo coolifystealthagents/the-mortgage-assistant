@@ -45,6 +45,11 @@ test('contact submission precedes scheduling, which exists only on thank-you', (
   assert.doesNotMatch(contact, /oncehub|booking-frame|iframe/);
   assert.match(thankYou, /<iframe[^>]*className="booking-frame"/);
   assert.match(thankYou, /go\.oncehub\.com\/StealthAgentsTeam/);
+  assert.ok(thankYou.indexOf('className="schedule-heading"') < thankYou.indexOf('className="booking-frame"'));
+  assert.ok(thankYou.indexOf('className="booking-frame"') < thankYou.indexOf('booking-confirmation'));
+  assert.match(thankYou, /loading="eager"/);
+  assert.match(css, /\.booking-frame\{display:block;width:100%;height:clamp\(820px,100vh,1050px\);min-width:0/);
+  assert.match(css, /\.booking-frame\{min-width:0;height:980px/);
   assert.match(form, /router\.push\('\/thank-you'\)/);
 });
 

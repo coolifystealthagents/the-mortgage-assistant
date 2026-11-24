@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
+import { filterEditorialPosts } from '../lib/editorial-filter.mjs';
 
 const read = (path) => readFile(new URL(`../${path}`, import.meta.url), 'utf8');
 
@@ -61,18 +62,39 @@ test('editorial CSS provides a three-column desk and safe responsive stacking', 
   assert.doesNotMatch(css, /border-radius/);
 });
 
-test('indexes are grouped and provide descriptive destination labels', async () => {
-  const [blog, research] = await Promise.all([
+test('blog and research indexes share interactive category filtering and an All reset', async () => {
+  const [blog, research, index] = await Promise.all([
     read('app/blog/page.tsx'),
     read('app/research/page.tsx'),
+    read('components/editorial/FilteredEditorialIndex.tsx'),
   ]);
 
-  assert.match(blog, /Browse articles by topic/);
-  assert.match(blog, /Read “\{post\.title\}”/);
-  assert.match(research, /Browse research by evidence cluster/);
-  assert.match(research, /Review “\{post\.title\}”/);
+  assert.match(blog, /FilteredEditorialIndex/);
+  assert.match(research, /FilteredEditorialIndex/);
+  assert.match(blog, /new Set\(blogPosts\.map\(\(post\) => post\.category\)\)\]\.sort\(\(a, b\) => a\.localeCompare\(b\)\)/);
+  assert.match(research, /new Set\(researchPosts\.map\(\(post\) => post\.cluster\)\)\]\.sort\(\(a, b\) => a\.localeCompare\(b\)\)/);
+  assert.match(index, /<button[\s\S]*?All <span>\{posts\.length\}<\/span>/);
+  assert.match(index, /onClick=\{\(\) => setActiveCategory\(null\)\}/);
+  assert.match(index, /aria-pressed=\{activeCategory === null\}/);
+  assert.match(index, /filterEditorialPosts\(posts, activeCategory\)/);
+  assert.match(index, /aria-label=\{`Browse \$\{pluralKind\} by category`\}/);
+  assert.match(index, /href=\{`\/\$\{kind === 'article' \? 'blog' : 'research'\}\/\$\{post\.slug\}`\}/);
+  assert.match(index, /No \{pluralKind\} found/);
+  assert.match(index, /Show all \{pluralKind\}/);
+
   for (const route of [blog, research]) {
-    assert.match(route, /id=\{headingId\(/);
-    assert.match(route, /alt=\{`[^`]+“\$\{post\.title\}”`\}/);
+    assert.match(route, /publishedAt: post\.publishedAt/);
+    assert.match(route, /thumbnail: post\.thumbnail/);
   }
+});
+
+test('editorial filters return all posts, matching category results, and an empty result set', () => {
+  const posts = [
+    { slug: 'first', category: 'Loan operations' },
+    { slug: 'second', category: 'Closing' },
+    { slug: 'third', category: 'Loan operations' },
+  ];
+  assert.deepEqual(filterEditorialPosts(posts, null), posts);
+  assert.deepEqual(filterEditorialPosts(posts, 'Closing'), [posts[1]]);
+  assert.deepEqual(filterEditorialPosts(posts, 'Unpublished topic'), []);
 });

@@ -91,7 +91,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         <section id="problem" className="mortgage-service-section mortgage-service-problem">
           <p className="mortgage-folio">Problem and audience</p><h2>The operating pressure this role addresses.</h2>
           <p className="mortgage-problem-lead">{service.problem}</p>
-          <div className="mortgage-audience-callout"><h3>Built for teams that can name the handoff</h3><p>{service.idealFor.join('; ')}.</p></div>
+          <div className="mortgage-audience-callout"><h3>Example handoff</h3><p><strong>{service.scenarios[0]?.title}:</strong> {service.scenarios[0]?.detail}</p></div>
         </section>
 
         <section id="fit" className="mortgage-service-section">
@@ -118,7 +118,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         <section id="scenarios" className="mortgage-service-section">
           <p className="mortgage-folio">Operating scenarios</p><h2>What the boundary looks like in practice.</h2>
           <p>These examples show how the role can move administrative work forward without converting a support action into a lending decision.</p>
-          <div className="mortgage-scenario-list">{service.scenarios.map((scenario) => <article key={scenario.title}><h3>{scenario.title}</h3><p>{scenario.detail}</p></article>)}</div>
+          <div className={`mortgage-scenario-list${service.scenarios.length <= 2 ? ' mortgage-scenario-list-short' : ''}`}>{service.scenarios.slice(1).map((scenario) => <article key={scenario.title}><h3>{scenario.title}</h3><p>{scenario.detail}</p></article>)}</div>
         </section>
 
         <section id="quality" className="mortgage-service-section">

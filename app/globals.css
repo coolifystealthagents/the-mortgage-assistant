@@ -45,12 +45,17 @@ a,button,summary,input,select,textarea{accent-color:#742e2b}
 .lead-form textarea{min-height:130px}
 .lead-form button:disabled{cursor:wait;opacity:.72}
 .thank-you-page{background:#f4eee4}
-.scheduling-panel{width:min(1180px,100%);margin:0 auto;display:grid;grid-template-columns:minmax(250px,.55fr) minmax(0,1fr);gap:3rem;align-items:start}
-.schedule-intro{position:sticky;top:110px;padding:2rem;background:#211816;color:#fffaf2;border-top:5px solid #d4b874}
-.schedule-intro h2{font-size:clamp(2rem,4vw,3.4rem)}
-.schedule-intro .button{margin:1rem 0;display:flex}
-.schedule-intro .quiet-link{display:inline-block;margin-top:.5rem}
-.booking-frame{margin:0;max-width:none;background:white;border:1px solid #5f4942;box-shadow:10px 10px 0 #d4b874}
+.scheduling-panel{width:min(1180px,100%);margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;align-items:start}
+.schedule-heading{max-width:900px;margin:0 auto 0;width:100%;padding:2rem 0 0}
+.schedule-heading h1{font-size:clamp(2.4rem,5vw,4.6rem);line-height:1.08}
+.booking-frame{display:block;width:100%;height:clamp(820px,100vh,1050px);min-width:0;margin:0;background:white;border:1px solid #5f4942;box-shadow:8px 8px 0 #d4b874}
+.schedule-options{width:100%;max-width:900px;margin:1rem auto 0;display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.25rem}
+.schedule-options p{flex-basis:100%;margin:0;color:#5f4942;font-size:1rem}
+.schedule-options .button{min-width:210px}
+.schedule-options .quiet-link{display:inline-block}
+.booking-confirmation{max-width:900px;margin:0 auto;padding-top:1.5rem}
+.booking-confirmation h2{font-size:clamp(1.65rem,3vw,2.5rem);line-height:1.2}
+.booking-confirmation p{max-width:760px;font-size:1rem;line-height:1.65}
 .site-footer{display:block;padding:0;background:#211816;color:#fffaf2}
 
 .footer-main{padding:4rem 5vw 3rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem}
@@ -77,7 +82,7 @@ a,button,summary,input,select,textarea{accent-color:#742e2b}
   .nav-cta{margin:.5rem 0 0}
 }
 @media(max-width:900px){
-  .scheduling-panel{grid-template-columns:1fr}.schedule-intro{position:static}
+  .scheduling-panel{grid-template-columns:1fr}
   .footer-main{grid-template-columns:1fr;gap:2.5rem}
 }
 @media(max-width:600px){
@@ -85,7 +90,7 @@ a,button,summary,input,select,textarea{accent-color:#742e2b}
   .site-header .brand span{max-width:190px;line-height:1.15}
   .footer-main{padding-inline:5vw}.footer-main>div{min-width:0}.footer-links{grid-template-columns:1fr 1fr}
   .parent-mark{width:100%;line-height:1.35}
-  .scheduling-panel{padding-top:1rem}.booking-frame{min-width:0;height:720px;box-shadow:5px 5px 0 #d4b874}
+  .scheduling-panel{padding-top:0}.schedule-heading{padding-top:1.4rem}.schedule-heading h1{font-size:clamp(2.25rem,10vw,3.5rem)}.booking-frame{min-width:0;height:980px;box-shadow:4px 4px 0 #d4b874}.schedule-options p{font-size:.94rem}.booking-confirmation{padding-top:1rem}.booking-confirmation p{font-size:.98rem}
 }
 @media(min-width:901px){
   details.oct22-sticky-toc{display:none!important}

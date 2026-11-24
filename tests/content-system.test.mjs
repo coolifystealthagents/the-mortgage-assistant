@@ -42,6 +42,17 @@ test('service template renders every required decision-ready section and CTA', a
   for (const binding of ['service.problem', 'service.image', 'service.imageAlt', 'service.idealFor', 'service.scenarios', 'service.tasks', 'service.clientInputs', 'service.outputs', 'service.qualityControls', 'service.boundaries', 'service.launchSteps', 'service.faq', 'service.relatedRoles', 'service.relatedContent']) {
     assert.ok(page.includes(binding), `service template does not render ${binding}`);
   }
+  assert.match(page, /service\.scenarios\[0\]/);
+  assert.match(page, /service\.scenarios\.slice\(1\)/);
+});
+
+test('service decision routing includes all eight published roles', async () => {
+  const page = await read('app/services/page.tsx');
+  const decisionPaths = page.slice(page.indexOf('const decisionPaths = ['), page.indexOf('];', page.indexOf('const decisionPaths = [')));
+  const routes = [...decisionPaths.matchAll(/href: '(\/services\/[^']+)'/g)].map((match) => match[1]);
+  assert.equal(routes.length, 8);
+  assert.ok(routes.includes('/services/mortgage-appointment-coordination'));
+  assert.ok(routes.includes('/services/mortgage-post-closing-administration'));
 });
 
 test('mortgage marketing system is imported, responsive, and avoids disallowed treatments', async () => {
@@ -61,17 +72,45 @@ test('mortgage marketing system is imported, responsive, and avoids disallowed t
 });
 
 test('photographic homepage and service assets have accessible alternatives and provenance', async () => {
-  const [site, provenanceSource] = await Promise.all([read('lib/site.ts'), read('app/mortgage-image-provenance.json')]);
-  const provenance = JSON.parse(provenanceSource);
+  const [site, provenanceSource, sourceList, standardsSourceList, additionalServiceSource] = await Promise.all([
+    read('lib/site.ts'),
+    read('app/mortgage-image-provenance.json'),
+    read('public/optimization/sources.json'),
+    read('public/optimization/standards-sources.json'),
+    read('lib/additional-services.json'),
+  ]);
+  const generatedProvenance = JSON.parse(provenanceSource);
+  const provenance = [...JSON.parse(sourceList), ...JSON.parse(standardsSourceList)];
+  const additionalServices = JSON.parse(additionalServiceSource);
+  const sourcesByFile = new Map(provenance.map((asset) => [asset.file, asset]));
   assert.match(site, /heroImage: '\/images\/mortgage\/heroes\/home-operations\.jpg'/);
-  assert.match(site, /heroAlt: '[^']{30,}'/);
-  assert.equal(provenance.generator, 'OpenAI built-in image generation tool');
+  assert.match(site, /heroAlt: "[^"]{30,}"/);
+  const homepagePath = 'public/images/mortgage/heroes/home-operations.jpg';
+  const homepagePhoto = await readFile(path.join(root, homepagePath));
+  assert.ok(homepagePhoto.length > 100_000, 'homepage needs a production-size editorial photograph');
+  const homepageDigest = createHash('sha256').update(homepagePhoto).digest('hex');
+  assert.equal(homepageDigest, generatedProvenance.assets['/images/mortgage/heroes/home-operations.jpg'].sha256);
   for (const slug of expectedSlugs) {
-    const imagePath = path.join(root, 'public/images/mortgage/services', `${slug}.jpg`);
-    assert.ok((await stat(imagePath)).size > 100_000, `${slug} needs a production-size service image`);
-    const publicPath = `/images/mortgage/services/${slug}.jpg`;
-    const digest = createHash('sha256').update(await readFile(imagePath)).digest('hex');
-    assert.equal(digest, provenance.assets[publicPath].sha256);
+    const publicPath = `/optimization/${slug}.webp`;
+    const asset = sourcesByFile.get(publicPath);
+    assert.equal(asset?.photograph, true, `${slug} needs a provenance-tracked photograph`);
+    assert.match(asset?.source ?? '', /^https:\/\/www\.pexels\.com\/photo\//);
+    assert.match(asset?.license ?? '', /^https:\/\/www\.pexels\.com\/license\//);
+    const imagePath = path.join(root, 'public', publicPath);
+    assert.ok((await stat(imagePath)).size > 10_000, `${slug} needs a production-ready image`);
+  }
+  assert.deepEqual(additionalServices.map((service) => service.slug), [
+    'mortgage-appointment-coordination',
+    'mortgage-post-closing-administration',
+  ]);
+  for (const service of additionalServices) {
+    assert.ok(service.idealFor.every((useCase) => useCase.length > 20), `${service.slug} needs specific use cases`);
+    const asset = sourcesByFile.get(service.image);
+    assert.ok(asset, `${service.slug} needs a provenance-tracked photograph`);
+    assert.match(asset?.source ?? '', /^https:\/\/www\.pexels\.com\/photo\//);
+    assert.match(asset?.license ?? '', /^https:\/\/www\.pexels\.com\/license\//);
+    assert.ok((asset?.alt ?? '').length > 20, `${service.slug} needs a specific image alternative`);
+    assert.ok((await stat(path.join(root, 'public', service.image))).size > 10_000, `${service.slug} needs a production-ready image`);
   }
 });
 

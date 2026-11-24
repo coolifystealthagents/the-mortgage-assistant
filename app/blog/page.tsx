@@ -1,8 +1,6 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
-import Link from 'next/link';
 import { blogPosts } from '@/lib/content';
-import { headingId } from '@/components/editorial/headingId';
+import { FilteredEditorialIndex } from '@/components/editorial/FilteredEditorialIndex';
 import styles from './editorial.module.css';
 
 export const metadata: Metadata = {
@@ -11,7 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/blog' },
 };
 
-const categories = [...new Set(blogPosts.map((post) => post.category))];
+const categories = [...new Set(blogPosts.map((post) => post.category))].sort((a, b) => a.localeCompare(b));
 
 export default function BlogPage() {
   return (
@@ -26,48 +24,19 @@ export default function BlogPage() {
         </div>
       </header>
 
-      <div className={styles.indexWrap}>
-        <nav className={styles.indexNav} aria-label="Browse articles by topic">
-          {categories.map((category) => {
-            const count = blogPosts.filter((post) => post.category === category).length;
-            return <a key={category} href={`#${headingId(category)}`}>{category} · {count}</a>;
-          })}
-        </nav>
-
-        {categories.map((category) => {
-          const posts = blogPosts.filter((post) => post.category === category);
-          return (
-            <section className={styles.indexGroup} id={headingId(category)} key={category}>
-              <header className={styles.groupHeader}>
-                <h2>{category}</h2>
-                <p>{posts.length} {posts.length === 1 ? 'field note' : 'field notes'}</p>
-              </header>
-              <div className={styles.cardGrid}>
-                {posts.map((post) => (
-                  <Link className={styles.card} href={`/blog/${post.slug}`} key={post.slug}>
-                    {post.thumbnail && (
-                      <Image
-                        className={styles.cardImage}
-                        src={post.thumbnail}
-                        alt={`Editorial cover for “${post.title}”`}
-                        width={1200}
-                        height={630}
-                      />
-                    )}
-                    <p className={styles.folio}>{post.category}</p>
-                    <h3>{post.title}</h3>
-                    <p>{post.description}</p>
-                    <p className={styles.cardMeta}>
-                      <time dateTime={post.publishedAt}>{post.publishedAt}</time> · {post.readTime}
-                    </p>
-                    <span className={styles.cardAction}>Read “{post.title}”</span>
-                  </Link>
-                ))}
-              </div>
-            </section>
-          );
-        })}
-      </div>
+      <FilteredEditorialIndex
+        categories={categories}
+        kind="article"
+        posts={blogPosts.map((post) => ({
+          slug: post.slug,
+          title: post.title,
+          category: post.category,
+          summary: post.description,
+          publishedAt: post.publishedAt,
+          readTime: post.readTime,
+          thumbnail: post.thumbnail,
+        }))}
+      />
     </main>
   );
 }

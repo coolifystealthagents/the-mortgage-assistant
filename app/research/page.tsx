@@ -1,8 +1,6 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
-import Link from 'next/link';
 import { researchPosts } from '@/lib/content';
-import { headingId } from '@/components/editorial/headingId';
+import { FilteredEditorialIndex } from '@/components/editorial/FilteredEditorialIndex';
 import styles from '@/app/blog/editorial.module.css';
 
 export const metadata: Metadata = {
@@ -11,7 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/research' },
 };
 
-const clusters = [...new Set(researchPosts.map((post) => post.cluster))];
+const clusters = [...new Set(researchPosts.map((post) => post.cluster))].sort((a, b) => a.localeCompare(b));
 
 export default function ResearchPage() {
   return (
@@ -26,46 +24,18 @@ export default function ResearchPage() {
         </div>
       </header>
 
-      <div className={styles.indexWrap}>
-        <nav className={styles.indexNav} aria-label="Browse research by evidence cluster">
-          {clusters.map((cluster) => {
-            const count = researchPosts.filter((post) => post.cluster === cluster).length;
-            return <a key={cluster} href={`#${headingId(cluster)}`}>{cluster} · {count}</a>;
-          })}
-        </nav>
-
-        {clusters.map((cluster) => {
-          const posts = researchPosts.filter((post) => post.cluster === cluster);
-          return (
-            <section className={styles.indexGroup} id={headingId(cluster)} key={cluster}>
-              <header className={styles.groupHeader}>
-                <h2>{cluster}</h2>
-                <p>{posts.length} {posts.length === 1 ? 'evidence brief' : 'evidence briefs'}</p>
-              </header>
-              <div className={styles.cardGrid}>
-                {posts.map((post) => (
-                  <Link className={styles.card} href={`/research/${post.slug}`} key={post.slug}>
-                    {post.thumbnail && (
-                      <Image
-                        className={styles.cardImage}
-                        src={post.thumbnail}
-                        alt={`Research brief cover for “${post.title}”`}
-                        width={1200}
-                        height={630}
-                      />
-                    )}
-                    <p className={styles.folio}>{post.cluster}</p>
-                    <h3>{post.title}</h3>
-                    <p>{post.summary}</p>
-                    <p className={styles.cardMeta}>Published <time dateTime={post.publishedAt}>{post.publishedAt}</time></p>
-                    <span className={styles.cardAction}>Review “{post.title}”</span>
-                  </Link>
-                ))}
-              </div>
-            </section>
-          );
-        })}
-      </div>
+      <FilteredEditorialIndex
+        categories={clusters}
+        kind="research brief"
+        posts={researchPosts.map((post) => ({
+          slug: post.slug,
+          title: post.title,
+          category: post.cluster,
+          summary: post.summary,
+          publishedAt: post.publishedAt,
+          thumbnail: post.thumbnail,
+        }))}
+      />
     </main>
   );
 }
