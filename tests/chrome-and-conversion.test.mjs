@@ -45,12 +45,23 @@ test('contact submission precedes scheduling, which exists only on thank-you', (
   assert.doesNotMatch(contact, /oncehub|booking-frame|iframe/);
   assert.match(thankYou, /<iframe[^>]*className="booking-frame"/);
   assert.match(thankYou, /go\.oncehub\.com\/StealthAgentsTeam/);
+  assert.match(thankYou, /We received your request\. Select a time below to book your consultation\./);
+  assert.match(thankYou, /Choose a time for your consultation/);
   assert.ok(thankYou.indexOf('className="schedule-heading"') < thankYou.indexOf('className="booking-frame"'));
-  assert.ok(thankYou.indexOf('className="booking-frame"') < thankYou.indexOf('booking-confirmation'));
   assert.match(thankYou, /loading="eager"/);
+  assert.doesNotMatch(thankYou, /booking-confirmation/);
   assert.match(css, /\.booking-frame\{display:block;width:100%;height:clamp\(820px,100vh,1050px\);min-width:0/);
   assert.match(css, /\.booking-frame\{min-width:0;height:980px/);
   assert.match(form, /router\.push\('\/thank-you'\)/);
+});
+
+test('booking guidance only confirms a booking when OnceHub redirect data supports it', () => {
+  const nextSteps = read('app/thanks-whats-next/page.tsx');
+  assert.match(nextSteps, /oldRedirectConfirms = Boolean\(bookingPage && creationTime && meetingTime\)/);
+  assert.match(nextSteps, /calendarRedirectConfirms/);
+  assert.match(nextSteps, /Your consultation is booked\./);
+  assert.match(nextSteps, /Scheduling not finished/);
+  assert.match(nextSteps, /borrower names, account details, or file-specific information/);
 });
 
 test('personal email is accepted while required fields, tracking, honeypot, and fallback remain', () => {

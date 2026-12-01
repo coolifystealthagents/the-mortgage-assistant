@@ -62,7 +62,7 @@ test('editorial CSS provides a three-column desk and safe responsive stacking', 
   assert.doesNotMatch(css, /border-radius/);
 });
 
-test('blog and research indexes share interactive category filtering and an All reset', async () => {
+test('blog and research indexes share filterable, paginated grids with URL state', async () => {
   const [blog, research, index] = await Promise.all([
     read('app/blog/page.tsx'),
     read('app/research/page.tsx'),
@@ -74,10 +74,16 @@ test('blog and research indexes share interactive category filtering and an All 
   assert.match(blog, /new Set\(blogPosts\.map\(\(post\) => post\.category\)\)\]\.sort\(\(a, b\) => a\.localeCompare\(b\)\)/);
   assert.match(research, /new Set\(researchPosts\.map\(\(post\) => post\.cluster\)\)\]\.sort\(\(a, b\) => a\.localeCompare\(b\)\)/);
   assert.match(index, /<button[\s\S]*?All <span>\{posts\.length\}<\/span>/);
-  assert.match(index, /onClick=\{\(\) => setActiveCategory\(null\)\}/);
+  assert.match(index, /onClick=\{\(\) => updateUrl\(null, 1\)\}/);
   assert.match(index, /aria-pressed=\{activeCategory === null\}/);
   assert.match(index, /filterEditorialPosts\(posts, activeCategory\)/);
   assert.match(index, /aria-label=\{`Browse \$\{pluralKind\} by category`\}/);
+  assert.match(index, /window\.history\.pushState/);
+  assert.match(index, /window\.addEventListener\('popstate', syncStateFromUrl\)/);
+  assert.match(index, /const PAGE_SIZE = 12/);
+  assert.match(index, /Page \{safePage\} of \{totalPages\}/);
+  assert.match(index, /updateUrl\(category, 1\)/);
+  assert.match(index, /updateUrl\(activeCategory, safePage \+ 1\)/);
   assert.match(index, /href=\{`\/\$\{kind === 'article' \? 'blog' : 'research'\}\/\$\{post\.slug\}`\}/);
   assert.match(index, /No \{pluralKind\} found/);
   assert.match(index, /Show all \{pluralKind\}/);
@@ -85,7 +91,13 @@ test('blog and research indexes share interactive category filtering and an All 
   for (const route of [blog, research]) {
     assert.match(route, /publishedAt: post\.publishedAt/);
     assert.match(route, /thumbnail: post\.thumbnail/);
+    assert.match(route, /className=\{`\$\{styles\.heroImage\}/);
+    assert.match(route, /srcSet="\/images\/mortgage\/editorial\//);
+    assert.match(route, /loading="eager" fetchPriority="high"/);
   }
+
+  assert.match(blog, /services-workflow\.jpg/);
+  assert.match(research, /crm-pipeline-support\.jpg/);
 });
 
 test('editorial filters return all posts, matching category results, and an empty result set', () => {

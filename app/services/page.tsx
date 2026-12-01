@@ -38,16 +38,16 @@ const workflow = [
   { icon: CalibrateIcon, title: 'Calibrate the role', detail: 'Return incomplete work, record exceptions, and add adjacent work only when the first queue is stable.' },
 ];
 
-const decisionPaths = [
-  { need: 'The file is hard to reconstruct', role: 'Loan file coordination', href: '/services/loan-file-coordination', signal: 'Documents arrive through multiple channels or open items lose their source and owner.' },
-  { need: 'Borrower responses are scattered', role: 'Borrower follow-up support', href: '/services/borrower-follow-up', signal: 'Routine reminders and borrower questions compete for licensed attention.' },
-  { need: 'The operating view is stale', role: 'CRM and pipeline support', href: '/services/crm-pipeline-support', signal: 'Dates, tasks, owners, or administrative fields disagree across systems.' },
-  { need: 'Closing logistics keep changing', role: 'Closing coordination support', href: '/services/closing-coordination', signal: 'Confirmations, schedules, and handoffs need one traceable logistics view.' },
-  { need: 'Partner updates interrupt the day', role: 'Real estate partner support', href: '/services/real-estate-partner-support', signal: 'Approved status communication needs a consistent source and privacy check.' },
-  { need: 'Content approvals are fragmented', role: 'Mortgage marketing support', href: '/services/mortgage-marketing-support', signal: 'Drafts, sources, disclosures, and final approvals separate across tools.' },
-  { need: 'Appointments keep shifting', role: 'Mortgage appointment coordination', href: '/services/mortgage-appointment-coordination', signal: 'Requests, reschedules, time zones, and meeting handoffs need one traceable owner.' },
-  { need: 'Post-closing items stay open', role: 'Post-closing document administration', href: '/services/mortgage-post-closing-administration', signal: 'Missing records and follow-up dates need a visible administrative queue after closing.' },
-];
+const roleStartingPoints: Record<string, { need: string; signal: string }> = {
+  'loan-file-coordination': { need: 'The file is hard to reconstruct', signal: 'Documents arrive through multiple channels or open items lose their source and owner.' },
+  'borrower-follow-up': { need: 'Borrower responses are scattered', signal: 'Routine reminders and borrower questions compete for licensed attention.' },
+  'crm-pipeline-support': { need: 'The operating view is stale', signal: 'Dates, tasks, owners, or administrative fields disagree across systems.' },
+  'closing-coordination': { need: 'Closing logistics keep changing', signal: 'Confirmations, schedules, and handoffs need one traceable logistics view.' },
+  'real-estate-partner-support': { need: 'Partner updates interrupt the day', signal: 'Approved status communication needs a consistent source and privacy check.' },
+  'mortgage-marketing-support': { need: 'Content approvals are fragmented', signal: 'Drafts, sources, disclosures, and final approvals separate across tools.' },
+  'mortgage-appointment-coordination': { need: 'Appointments keep shifting', signal: 'Requests, reschedules, time zones, and meeting handoffs need one traceable owner.' },
+  'mortgage-post-closing-administration': { need: 'Post-closing items stay open', signal: 'Missing records and follow-up dates need a visible administrative queue after closing.' },
+};
 
 export default function ServicesPage() {
   return <main className="mortgage-page services-index-page">
@@ -78,25 +78,24 @@ export default function ServicesPage() {
     </section>
 
     <section id="role-briefs" className="services-role-accordions" aria-labelledby="role-briefs-title">
-      <header><p className="mortgage-folio">Compare by operating bottleneck</p><h2 id="role-briefs-title">Eight roles. Clear ownership for each handoff.</h2><p>Open a role to see its intended problem and output. Each full brief includes audience, inputs, scope, workflow, scenarios, controls, boundaries, questions, and related services.</p></header>
+      <header><p className="mortgage-folio">Start with the workflow that needs help</p><h2 id="role-briefs-title">Eight roles. Clear ownership for each handoff.</h2><p>Choose the bottleneck your team sees most often. Open a role for its starting cues and expected output, then follow the descriptive link to the full role brief.</p></header>
       <div className="services-accordion-row">
         {site.services.map((service, index) => {
           const Icon = serviceIcons[service.slug] ?? QueueIcon;
+          const startingPoint = roleStartingPoints[service.slug];
           return <details className="services-role-panel" key={service.slug} open={index === 0}>
             <summary><span className="services-role-icon"><Icon /></span><span>{service.name}</span></summary>
             <div className="services-role-panel-body">
               <div className="services-panel-media"><Image src={service.image} alt={service.imageAlt} fill sizes="(max-width: 900px) 90vw, 44vw" /></div>
-              <div><p className="mortgage-kicker">The problem</p><p>{service.problem}</p><p className="mortgage-kicker">Designed outcome</p><p>{service.outcome}</p><Link className="mortgage-text-link" href={`/services/${service.slug}`}>Open the complete role brief <ArrowIcon /></Link></div>
+              <div>
+                {startingPoint && <div className="services-role-start"><p className="mortgage-kicker">Start here · {startingPoint.need}</p><p>{startingPoint.signal}</p></div>}
+                <p className="mortgage-kicker">The problem</p><p>{service.problem}</p>
+                <p className="mortgage-kicker">Designed outcome</p><p>{service.outcome}</p>
+                <Link className="mortgage-button services-role-brief-link" href={`/services/${service.slug}`}>Explore the {service.name} role brief <ArrowIcon /></Link>
+              </div>
             </div>
           </details>;
         })}
-      </div>
-    </section>
-
-    <section className="services-decision" aria-labelledby="decision-title">
-      <header><p className="mortgage-folio">Decision support</p><h2 id="decision-title">Start from the symptom your team can observe.</h2><p>A role name matters less than the evidence of a recurring handoff problem. These are routing cues, not promises of fit.</p></header>
-      <div className="services-decision-list">
-        {decisionPaths.map((path) => <article key={path.role}><p>{path.need}</p><h3>{path.role}</h3><span>{path.signal}</span><Link href={path.href} aria-label={`Review ${path.role}`}>Review this role <ArrowIcon /></Link></article>)}
       </div>
     </section>
 

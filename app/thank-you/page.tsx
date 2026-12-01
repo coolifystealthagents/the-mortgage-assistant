@@ -9,7 +9,8 @@ export default function ThankYouPage() {
       <section className="content-wrap scheduling-panel" aria-labelledby="schedule-heading">
         <div className="schedule-heading">
           <p className="eyebrow">Step 2 of 2 · Request received</p>
-          <h1 id="schedule-heading">Choose a time for your consultation.</h1>
+          <h1 id="schedule-heading">Choose a time for your consultation</h1>
+          <p className="schedule-intro">We received your request. Select a time below to book your consultation.</p>
         </div>
         <iframe
           className="booking-frame"
@@ -24,10 +25,6 @@ export default function ThankYouPage() {
           </a>
           <Link className="quiet-link" href="/services">Review specialist roles</Link>
         </div>
-      </section>
-      <section className="content-wrap booking-confirmation" aria-label="Request confirmation">
-        <h2>Your staffing brief is in.</h2>
-        <p>Select a convenient time to discuss the workflow, role boundaries, and next steps. Please do not send borrower financial details or nonpublic personal information through this page.</p>
       </section>
     </main>
   );

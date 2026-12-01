@@ -22,6 +22,16 @@ export default function BlogPage() {
             Practical guides for mortgage owners and managers who want to delegate recurring work without losing visibility, evidence, or decision control.
           </p>
         </div>
+        <figure className={`${styles.heroImage} ${styles.blogHeroImage}`}>
+          <picture>
+            <source
+              type="image/webp"
+              srcSet="/images/mortgage/editorial/blog-handoff-480.webp 480w, /images/mortgage/editorial/blog-handoff-960.webp 960w, /images/mortgage/editorial/blog-handoff-1440.webp 1440w"
+              sizes="(max-width: 720px) calc(100vw - 2.5rem), (max-width: 1100px) 44vw, 560px"
+            />
+            <img src="/images/mortgage/heroes/services-workflow.jpg" alt="Mortgage operations colleagues coordinating a neutral file handoff around a conference table" width={1672} height={941} loading="eager" fetchPriority="high" decoding="async" />
+          </picture>
+        </figure>
       </header>
 
       <FilteredEditorialIndex

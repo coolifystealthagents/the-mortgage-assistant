@@ -12,6 +12,24 @@
       "sha256": "35b184beed69c5d8d382d19d2f93a5bb6460688af8bc39d1eb7ebd9f1b613e52",
       "promptSummary": "Small mortgage operations team mapping an administrative workflow around a conference table."
     },
+    "/images/mortgage/editorial/blog-handoff-1440.webp": {
+      "sha256": "459d162116c9c19e180e4ae0e54aed73cffd54c0523428a63c0975bc6e6645cc",
+      "promptSummary": "Responsive WebP derivative of the approved mortgage operations team handoff photograph.",
+      "derivedFrom": "/images/mortgage/heroes/services-workflow.jpg",
+      "processing": "Resized to 1440 by 810 and encoded as WebP at quality 84."
+    },
+    "/images/mortgage/editorial/blog-handoff-960.webp": {
+      "sha256": "0897f855472ab6a573eb5792139efa098ebaae30fdff696f7d8bc7cdf429952c",
+      "promptSummary": "Responsive 960-pixel derivative of the approved mortgage operations team handoff photograph.",
+      "derivedFrom": "/images/mortgage/heroes/services-workflow.jpg",
+      "processing": "Resized to 960 by 540 and encoded as WebP at quality 84."
+    },
+    "/images/mortgage/editorial/blog-handoff-480.webp": {
+      "sha256": "9695bda4edd16628ad904100d7a8d716e100f1ea0539ce821db4a57de9df1538",
+      "promptSummary": "Responsive 480-pixel derivative of the approved mortgage operations team handoff photograph.",
+      "derivedFrom": "/images/mortgage/heroes/services-workflow.jpg",
+      "processing": "Resized to 480 by 270 and encoded as WebP at quality 84."
+    },
     "/images/mortgage/heroes/contact-consultation.jpg": {
       "sha256": "0c5f6e45eb5b90cbb371462b56034065af292afbe5f2c06fab1c57b2b86f8f38",
       "promptSummary": "Mortgage operations lead and staffing advisor reviewing a workflow brief in a calm first consultation."
@@ -45,6 +63,24 @@
     "/images/mortgage/services/crm-pipeline-support.jpg": {
       "sha256": "5c57a172a0447469359bf3cb96b0c3ff246b797d77491cd81b506e443997868c",
       "promptSummary": "Operations analyst reconciling an abstract pipeline dashboard with a printed exception list."
+    },
+    "/images/mortgage/editorial/research-pipeline-1440.webp": {
+      "sha256": "ba6d91fc785523af941f78dbe438cad1604a4f456559853f2ca992218398ce9e",
+      "promptSummary": "Responsive WebP derivative of the approved mortgage pipeline analyst photograph.",
+      "derivedFrom": "/images/mortgage/services/crm-pipeline-support.jpg",
+      "processing": "Resized to 1440 by 960 and encoded as WebP at quality 84."
+    },
+    "/images/mortgage/editorial/research-pipeline-960.webp": {
+      "sha256": "9b54bb78368525a8b1ea795dac04976e52e6c97631bee127e784bce63a937960",
+      "promptSummary": "Responsive 960-pixel derivative of the approved mortgage pipeline analyst photograph.",
+      "derivedFrom": "/images/mortgage/services/crm-pipeline-support.jpg",
+      "processing": "Resized to 960 by 640 and encoded as WebP at quality 84."
+    },
+    "/images/mortgage/editorial/research-pipeline-480.webp": {
+      "sha256": "983580c1000da3e827e7796c81c0e7146e6c74c3a5b9620dc2fe5569ca9cb76f",
+      "promptSummary": "Responsive 480-pixel derivative of the approved mortgage pipeline analyst photograph.",
+      "derivedFrom": "/images/mortgage/services/crm-pipeline-support.jpg",
+      "processing": "Resized to 480 by 320 and encoded as WebP at quality 84."
     },
     "/images/mortgage/services/closing-coordination.jpg": {
       "sha256": "c5788fef55522a4634e44968088734ef7d1cd5677429b449b72cee2cbdc83653",

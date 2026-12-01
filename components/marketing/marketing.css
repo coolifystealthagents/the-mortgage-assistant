@@ -267,3 +267,14 @@
 .services-role-panel:not([open])>.services-role-panel-body{display:none}
 .services-role-panel[open]>.services-role-panel-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto}
 @media(max-width:700px){.services-role-panel[open]>.services-role-panel-body{grid-template-columns:1fr}}
+
+/* Keep role selection within one browsable, keyboard-friendly explorer. */
+.services-role-accordions{padding-block:clamp(4rem,7vw,7rem)}
+.services-role-accordions>header{margin-bottom:2.25rem}
+.services-role-accordions>header>p:last-child{margin-bottom:0}
+.services-role-start{margin:0 0 1.4rem;padding:.9rem 1rem;border-left:4px solid var(--brass);background:#eee5d6}
+.services-role-start .mortgage-kicker{margin:0 0 .35rem;color:var(--oxblood);letter-spacing:.09em}
+.services-role-start p:last-child{margin:0;line-height:1.55}
+.services-role-brief-link{margin-top:.8rem;max-width:100%;line-height:1.4}
+.services-role-brief-link svg{flex:0 0 auto}
+@media(max-width:520px){.services-role-brief-link{width:100%;justify-content:space-between}.services-role-accordions>header{margin-bottom:1.5rem}}

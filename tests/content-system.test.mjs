@@ -46,13 +46,16 @@ test('service template renders every required decision-ready section and CTA', a
   assert.match(page, /service\.scenarios\.slice\(1\)/);
 });
 
-test('service decision routing includes all eight published roles', async () => {
+test('the primary role explorer includes starting cues for all eight published roles', async () => {
   const page = await read('app/services/page.tsx');
-  const decisionPaths = page.slice(page.indexOf('const decisionPaths = ['), page.indexOf('];', page.indexOf('const decisionPaths = [')));
-  const routes = [...decisionPaths.matchAll(/href: '(\/services\/[^']+)'/g)].map((match) => match[1]);
-  assert.equal(routes.length, 8);
-  assert.ok(routes.includes('/services/mortgage-appointment-coordination'));
-  assert.ok(routes.includes('/services/mortgage-post-closing-administration'));
+  const startingPoints = page.slice(page.indexOf('const roleStartingPoints:'), page.indexOf('\n};', page.indexOf('const roleStartingPoints:')));
+  const roleSlugs = [...startingPoints.matchAll(/^\s+'([^']+)':/gm)].map((match) => match[1]);
+  assert.equal(roleSlugs.length, 8);
+  assert.ok(roleSlugs.includes('mortgage-appointment-coordination'));
+  assert.ok(roleSlugs.includes('mortgage-post-closing-administration'));
+  assert.match(page, /href=\{`\/services\/\$\{service\.slug\}`\}/);
+  assert.match(page, /Explore the \{service\.name\} role brief/);
+  assert.doesNotMatch(page, /className="services-decision-list"/);
 });
 
 test('mortgage marketing system is imported, responsive, and avoids disallowed treatments', async () => {
