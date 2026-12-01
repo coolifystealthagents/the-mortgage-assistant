@@ -250,6 +250,7 @@
   .services-decision>header,.services-workflow-heading{position:static}.services-decision-list article{grid-template-columns:1fr}.services-decision-list span,.services-decision-list a{grid-column:1}
   .services-boundary-grid{grid-template-columns:1fr;grid-template-rows:auto}.services-boundary-feature,.services-boundary-decision,.services-boundary-control{grid-column:1;grid-row:auto}
   .mortgage-service-hero-inner{grid-template-columns:1fr}.mortgage-service-hero-media{min-height:500px}.mortgage-service-nav{position:static}
+  .mortgage-service-layout{grid-template-columns:minmax(0,1fr)}.mortgage-service-nav,.mortgage-service-body{min-width:0;width:100%}
 }
 @media(max-width:600px){
   .mortgage-hero-art img{object-position:66% center}.services-visual-hero{min-height:680px;align-items:flex-end}.services-visual-hero>img{object-position:39% center}.services-visual-shade{background:rgba(20,15,13,.7)}.services-visual-copy{padding-bottom:3.5rem}.services-visual-copy h1{font-size:clamp(3.6rem,15vw,5.1rem)}
