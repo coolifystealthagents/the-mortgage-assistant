@@ -49,6 +49,17 @@ const roleStartingPoints: Record<string, { need: string; signal: string }> = {
   'mortgage-post-closing-administration': { need: 'Post-closing items stay open', signal: 'Missing records and follow-up dates need a visible administrative queue after closing.' },
 };
 
+const roleChoiceSummaries: Record<string, string> = {
+  'loan-file-coordination': 'Documents arrive through several channels or open items lose their source. The assistant logs receipts and organizes the file into a source-linked document index and open-item list; CRM field updates belong to pipeline support.',
+  'borrower-follow-up': 'Routine reminders and replies need a consistent trail. The assistant sends approved follow-ups and records responses in a dated outreach log; booking or rescheduling meetings belongs to appointment coordination.',
+  'crm-pipeline-support': 'Approved fields, task owners, or milestone records are stale across systems. The assistant reconciles named sources and prepares a pipeline exception report; document intake and file indexing belong to loan file coordination.',
+  'closing-coordination': 'A loan is approaching settlement and logistics keep changing. The assistant tracks confirmed dates, participants, and unresolved checklist items in a closing-readiness view, then hands the file to its post-closing owner.',
+  'real-estate-partner-support': 'Real estate partners need timely, consistent progress updates. The assistant prepares approved partner communications and a contact log; direct borrower reminders stay with borrower follow-up support.',
+  'mortgage-marketing-support': 'Campaign drafts, source material, and reviews are spread across tools. The assistant organizes the calendar and routes review-ready drafts, producing a version and approval log; your team approves claims and publication.',
+  'mortgage-appointment-coordination': 'Borrower calls or internal reviews need to be booked or rescheduled. The assistant checks approved availability, confirms time zones, and sends invitations, producing a confirmed appointment and reschedule queue; it does not run loan-status reminders.',
+  'mortgage-post-closing-administration': 'After settlement, outstanding records still need follow-up or filing. The assistant organizes permitted documents and tracks missing items in a post-closing register; settlement-day dates and participant logistics belong to closing coordination.',
+};
+
 export default function ServicesPage() {
   return <main className="mortgage-page services-index-page">
     <header className="services-visual-hero" aria-labelledby="services-title">
@@ -78,15 +89,21 @@ export default function ServicesPage() {
     </section>
 
     <section id="role-briefs" className="services-role-accordions" aria-labelledby="role-briefs-title">
-      <header><p className="mortgage-folio">Start with the workflow that needs help</p><h2 id="role-briefs-title">Eight roles. Clear ownership for each handoff.</h2><p>Choose the bottleneck your team sees most often. Open a role for its starting cues and expected output, then follow the descriptive link to the full role brief.</p></header>
+      <header><p className="mortgage-folio">Start with the workflow that needs help</p><h2 id="role-briefs-title">Eight roles. Clear ownership for each handoff.</h2><p>Choose the kind of work taking up the most time. Each option shows what the assistant handles and what your team receives.</p></header>
       <div className="services-accordion-row">
         {site.services.map((service, index) => {
           const Icon = serviceIcons[service.slug] ?? QueueIcon;
           const startingPoint = roleStartingPoints[service.slug];
           return <details className="services-role-panel" key={service.slug} open={index === 0}>
-            <summary><span className="services-role-icon"><Icon /></span><span>{service.name}</span></summary>
+            <summary>
+              <span className="services-role-thumb" data-service-thumb={service.slug} aria-hidden="true" />
+              <span className="services-role-choice-copy">
+                <span className="services-role-choice-title"><span className="services-role-icon"><Icon /></span>{service.name}</span>
+                <span className="services-role-choice-description"><strong>Choose this when:</strong> {roleChoiceSummaries[service.slug] ?? service.short}</span>
+              </span>
+              <span className="services-role-toggle" aria-hidden="true"><span className="services-role-toggle-open">−</span><span className="services-role-toggle-closed">+</span></span>
+            </summary>
             <div className="services-role-panel-body">
-              <div className="services-panel-media"><Image src={service.image} alt={service.imageAlt} fill sizes="(max-width: 900px) 90vw, 44vw" /></div>
               <div>
                 {startingPoint && <div className="services-role-start"><p className="mortgage-kicker">Start here · {startingPoint.need}</p><p>{startingPoint.signal}</p></div>}
                 <p className="mortgage-kicker">The problem</p><p>{service.problem}</p>

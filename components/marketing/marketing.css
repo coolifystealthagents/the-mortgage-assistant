@@ -279,3 +279,41 @@
 .services-role-brief-link{margin-top:.8rem;max-width:100%;line-height:1.4}
 .services-role-brief-link svg{flex:0 0 auto}
 @media(max-width:520px){.services-role-brief-link{width:100%;justify-content:space-between}.services-role-accordions>header{margin-bottom:1.5rem}}
+
+/* At-a-glance role chooser: give every closed option a distinct image and a usable summary. */
+.services-role-panel summary{display:grid;grid-template-columns:minmax(112px,156px) minmax(0,1fr) 24px;align-items:center;gap:1.25rem;width:100%;min-height:0;padding:1rem 1.25rem;writing-mode:horizontal-tb;transform:none;cursor:pointer;list-style:none;background:var(--paper);font:inherit;letter-spacing:normal;text-transform:none}
+.services-role-panel summary::-webkit-details-marker{display:none}
+.services-role-panel summary:hover{background:#f7f1e8}
+.services-role-panel summary:focus-visible{position:relative;z-index:1;outline:3px solid var(--oxblood);outline-offset:-4px}
+.services-role-thumb{display:block;width:100%;aspect-ratio:3/2;background-image:url('/images/mortgage/services/role-thumbnails.jpg');background-size:400% auto;background-repeat:no-repeat;background-color:#ddd0bf}
+.services-role-thumb[data-service-thumb="loan-file-coordination"]{background-position:0% 0%}
+.services-role-thumb[data-service-thumb="borrower-follow-up"]{background-position:66.6667% 0%}
+.services-role-thumb[data-service-thumb="crm-pipeline-support"]{background-position:33.3333% 0%}
+.services-role-thumb[data-service-thumb="closing-coordination"]{background-position:0% 66.6667%}
+.services-role-thumb[data-service-thumb="real-estate-partner-support"]{background-position:66.6667% 66.6667%}
+.services-role-thumb[data-service-thumb="mortgage-marketing-support"]{background-position:100% 66.6667%}
+.services-role-thumb[data-service-thumb="mortgage-appointment-coordination"]{background-position:100% 0%}
+.services-role-thumb[data-service-thumb="mortgage-post-closing-administration"]{background-position:33.3333% 66.6667%}
+.services-role-choice-copy{display:block;min-width:0}
+.services-role-choice-title{display:flex;align-items:center;gap:.75rem;margin:0 0 .45rem;color:var(--ink);font:800 .8rem/1.25 Arial,sans-serif;letter-spacing:.075em;text-transform:uppercase}
+.services-role-choice-title .services-role-icon{width:36px;height:36px;flex:0 0 36px}
+.services-role-choice-title .services-role-icon svg{width:20px;height:20px}
+.services-role-choice-description{display:block;max-width:920px;color:var(--ink);font:400 .94rem/1.5 Arial,sans-serif;letter-spacing:normal;text-transform:none}
+.services-role-choice-description strong{color:var(--oxblood);font-weight:800}
+.services-role-toggle{display:grid;place-items:center;width:28px;height:28px;border:1px solid #6f252866;color:var(--oxblood);font:400 1.25rem/1 Arial,sans-serif}
+.services-role-toggle-open,.services-role-panel[open] .services-role-toggle-closed{display:none}
+.services-role-panel[open] .services-role-toggle-open{display:inline}
+.services-role-panel-body{display:block;min-width:0;width:auto;padding:1.25rem clamp(1rem,3vw,2.75rem) 1.5rem calc(clamp(112px,10vw,156px) + 2.5rem);overflow:visible}
+.services-role-panel:not([open])>.services-role-panel-body{display:none}
+.services-role-panel[open]>.services-role-panel-body{display:block}
+.services-role-panel-body>div:last-child{max-width:920px}
+.services-role-panel-body>div:last-child>p:not(.mortgage-kicker){line-height:1.62}
+@media(max-width:600px){
+  .services-role-panel summary{grid-template-columns:88px minmax(0,1fr) 20px;gap:.75rem;padding:.85rem .75rem}
+  .services-role-choice-title{gap:.55rem;font-size:.7rem;letter-spacing:.04em}
+  .services-role-choice-title .services-role-icon{width:30px;height:30px;flex-basis:30px}
+  .services-role-choice-title .services-role-icon svg{width:18px;height:18px}
+  .services-role-choice-description{font-size:.86rem;line-height:1.45}
+  .services-role-toggle{width:24px;height:24px}
+  .services-role-panel-body{padding:1rem 1rem 1.25rem}
+}
