@@ -27,7 +27,7 @@ test('primary mark retains the house and adds a concrete operations checklist cu
   assert.match(logo, /id="house"/);
   assert.match(logo, /id="operations-checklist"/);
   assert.doesNotMatch(logo, /<text|>TMA</);
-  assert.match(chrome, /src="\/logo\.svg"[\s\S]*<span>\{site\.name\}<\/span>/);
+  assert.match(chrome, /className="footer-brand"[\s\S]*src="\/logo\.svg"[\s\S]*\{site\.name\}/);
 });
 
 test('browser icons are explicit raster derivatives with appropriate intrinsic sizes', () => {
@@ -54,7 +54,8 @@ test('shared header keeps parent attribution beneath the title', () => {
 });
 
 test('official parent company identity remains a subordinate shared-footer credential', () => {
-  assert.match(chrome, /className="parent-mark"[\s\S]*href="https:\/\/stealthagents\.com"/);
-  assert.match(chrome, /src="\/images\/contact\/stealth-agents-logo-black\.png"/);
-  assert.match(chrome, /className="parent-mark"[\s\S]*<span>A Stealth Agents Company<\/span>/);
+  assert.match(chrome, /className="site-parent-company"[\s\S]*href="https:\/\/stealthagents\.com\//);
+  assert.match(chrome, /src="\/stealthagents-parent-logo\.png"/);
+  assert.match(chrome, /StealthAgents recruits and supports the remote professionals behind our services, from matching and onboarding to ongoing team support\./);
+  assert.match(chrome, /Explore Stealth Agents/);
 });

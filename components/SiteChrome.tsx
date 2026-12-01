@@ -80,21 +80,41 @@ export function Footer() {
   return (
     <footer data-site-footer="true" className="site-footer">
       <div className="footer-main">
-        <div>
-          <Link className="brand inverse" href="/"><Image src="/logo.svg" alt="" width={44} height={44} /><span>{site.name}</span></Link>
-          <p>Specialist remote staff for {site.audience}.</p>
-          <a className="parent-mark" href="https://stealthagents.com" target="_blank" rel="noopener noreferrer">
-            <Image src="/images/contact/stealth-agents-logo-black.png" alt="" width={149} height={50} />
-            <span>A Stealth Agents Company</span>
-          </a>
+        <div className="footer-brand-column">
+          <Link className="footer-brand" href="/" aria-label={`${site.name} home`}>
+            <Image src="/logo.svg" alt={`${site.name} logo`} width={48} height={48} />
+            <span>{site.name}<small>Powered by Stealth Agents</small></span>
+          </Link>
+          <p>Specialist remote support for mortgage brokers, lenders, and loan teams.</p>
         </div>
-        <nav data-footer-menu="true" className="footer-links" aria-label="Footer navigation">
-          <div data-footer-menu="true"><strong>Explore</strong><Link href="/services">Services</Link><Link href="/about">About</Link><Link href="/contact-us">Contact</Link></div>
-          <div><strong>Resources</strong><Link href="/blog">Blog</Link><Link href="/research">Research</Link></div>
-          <div><strong>Legal</strong><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link></div>
+        <nav className="footer-links footer-services" aria-label="Mortgage services">
+          <strong>Mortgage services</strong>
+          <Link href="/services">All Services</Link>
+          {site.services.map((service) => <Link key={service.slug} href={`/services/${service.slug}`}>{service.name}</Link>)}
+        </nav>
+        <nav className="footer-links footer-navigation" aria-label="General navigation">
+          <strong>Explore</strong>
+          <Link href="/about">About</Link>
+          <Link href="/blog">Blog</Link>
+          <Link href="/research">Research</Link>
+          <Link href="/contact-us">Contact Us</Link>
+          <Link href="/privacy">Privacy Policy</Link>
+          <Link href="/terms">Terms &amp; Conditions</Link>
         </nav>
       </div>
-      <section className="site-parent-company" aria-label="Powered by StealthAgents"><a className="site-parent-logo" href="https://stealthagents.com/" aria-label="Visit StealthAgents"><img src="/stealthagents-parent-logo.png" alt="StealthAgents" width="158" height="53" loading="lazy" /></a><div><h2>Powered by StealthAgents</h2><p>StealthAgents recruits and supports the remote professionals behind our services, from matching and onboarding to ongoing team support.</p><a className="site-parent-link" href="https://stealthagents.com/">Explore StealthAgents ↗</a></div></section><p className="copyright">© {new Date().getFullYear()} {site.name}. Mortgage decisions remain with licensed and authorized professionals.</p>
+      <section className="site-parent-company" aria-label="Stealth Agents partnership">
+        <a className="site-parent-logo" href="https://stealthagents.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit the Stealth Agents website">
+          <Image src="/stealthagents-parent-logo.png" alt="Stealth Agents" width={158} height={53} loading="lazy" />
+        </a>
+        <div>
+          <p>StealthAgents recruits and supports the remote professionals behind our services, from matching and onboarding to ongoing team support.</p>
+          <a className="site-parent-link" href="https://stealthagents.com/" target="_blank" rel="noopener noreferrer">Explore Stealth Agents <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+      <div className="footer-bottom">
+        <p>© {new Date().getFullYear()} The Mortgage Assistant. Mortgage decisions remain with licensed and authorized professionals.</p>
+        <a href="https://themortgageassistant.com/">TheMortgageAssistant.com</a>
+      </div>
     </footer>
   );
 }
