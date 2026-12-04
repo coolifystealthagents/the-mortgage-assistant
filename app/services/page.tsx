@@ -95,7 +95,7 @@ export default function ServicesPage() {
           const startingPoint = roleStartingPoints[service.slug];
           return <details className="services-role-panel" key={service.slug} open={index === 0}>
             <summary>
-              <Image className="file-thumb" src={service.image} alt="" width={160} height={108} />
+              <Image className="file-thumb" src={`/specialist-studio/catalog/${service.slug}.webp`} alt="" width={160} height={108} />
               <span className="services-role-choice-copy">
                 <span className="services-role-choice-title">{service.name}</span>
                 <span className="services-role-choice-description"><strong>Choose this when:</strong> {roleChoiceSummaries[service.slug] ?? service.short}</span>
