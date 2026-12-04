@@ -7,7 +7,7 @@
 .workflow-example .example-stages { list-style:none; padding:0; margin:0; display:grid; gap:0; }
 .example-stages strong,.example-stages dt { display:block; font-weight:700; font-size:1.04rem; }
 .example-stages p,.example-stages dd { color:inherit; line-height:1.5; font-size:1rem; margin:6px 0 0; }
-@media(prefers-reduced-motion:no-preference){ a:has(img):hover img {filter:saturate(1.08)} }
+@media(prefers-reduced-motion:no-preference){ main a:has(img):hover img {filter:saturate(1.08)} }
 
 .mortgage-home .mortgage-service-grid{gap:clamp(18px,2.6vw,42px);background:transparent}.mortgage-service-grid .mortgage-service-card{border:0;border-top:2px solid #783b40;background:#fbf6ed;padding:18px}.mortgage-card-photo{aspect-ratio:2.1;object-fit:cover}.services-accordion-row .services-role-panel summary{display:flex;align-items:center;gap:16px}.file-thumb{width:80px;height:54px;object-fit:cover;border-radius:3px}
  .mortgage-home .mortgage-hero{background:#f5ecdc;min-height:0;grid-template-columns:1.12fr 1fr;align-items:stretch}.mortgage-home .mortgage-hero-copy{padding:clamp(28px,5vw,88px);justify-content:center}.mortgage-home .mortgage-hero h1{font-family:Georgia,serif;font-size:clamp(2.7rem,5vw,5.6rem);line-height:1.02;letter-spacing:-.055em;max-width:17ch}.mortgage-home .mortgage-hero-art{margin:clamp(18px,3vw,46px);min-height:350px;border-radius:48% 48% 6px 6px;overflow:hidden}.mortgage-home .mortgage-hero-art figcaption{background:#412b28;color:#fff}.mortgage-home .mortgage-trust-register{margin-top:28px}.services-visual-copy h1,.mortgage-service-page h1{font-family:Georgia,serif}
@@ -22,3 +22,9 @@
 }
 
 .selection-guide{width:min(90%,1360px);margin:clamp(32px,5vw,78px) auto;display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:clamp(18px,3vw,52px);border-top:4px solid #803b40;padding-top:26px}.selection-guide h2{font-size:clamp(1.7rem,3vw,2.9rem);line-height:1.08;letter-spacing:-.035em;margin:0}.selection-guide h3{margin:0 0 8px;font-size:1.15rem}.selection-guide p{line-height:1.6;margin:0}@media(max-width:760px){.selection-guide{grid-template-columns:1fr}}
+
+
+.mortgage-service-hero .mortgage-service-hero-inner {background:#f6eee0;border-top:4px solid #723e40}
+.mortgage-service-hero .mortgage-service-hero-copy {color:#322a26}
+.mortgage-service-hero-copy h1 {color:#322a26;font:500 clamp(2.45rem,4.6vw,5rem)/1.03 Georgia,serif;letter-spacing:-.045em}
+.mortgage-service-hero-media {overflow:hidden;border-radius:48% 48% 4px 4px}
