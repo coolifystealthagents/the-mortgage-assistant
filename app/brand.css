@@ -34,3 +34,20 @@ body main .workflow-example,body main .selection-guide {margin-block:clamp(26px,
 }
 .services-index-page .services-role-panel summary .file-thumb { border-radius:2px; flex-shrink:0; }
 .mortgage-home .mortgage-hero-art {border-radius:4px 48px 4px 4px}
+
+body .mortgage-home .mortgage-hero h1,body .mortgage-page .services-visual-copy h1,body .mortgage-page .mortgage-service-hero h1 {font-size:clamp(2.1rem,4.3vw,3.9rem);line-height:1.04}
+body .mortgage-home section h2,body .mortgage-page section h2 {font-size:clamp(1.5rem,2.7vw,2.55rem);line-height:1.1}
+body .mortgage-home section h3,body .mortgage-page section h3 {font-size:clamp(1.05rem,1.6vw,1.45rem)}
+body .services-index-page .services-visual-hero {min-height:0}
+body .services-index-page .services-visual-copy {padding-block:clamp(35px,5.5vw,84px)}
+body .services-index-page :is(.services-purpose,.services-role-accordions,.services-workflow,.services-closing) {min-height:0;padding-block:clamp(22px,3vw,42px)}
+body .services-index-page .services-boundary-grid {grid-template-rows:auto auto}
+body .mortgage-page .mortgage-service-layout {display:block;padding:clamp(16px,2vw,28px) 5vw;max-width:1480px;margin:auto}
+body .mortgage-page .mortgage-service-nav {position:static;display:flex;flex-wrap:wrap;gap:.3rem .8rem;margin-bottom:1rem;padding:.5rem 0;overflow:visible}
+body .mortgage-page .mortgage-service-nav a {color:#623732;white-space:normal;letter-spacing:.025em;padding:.3rem 0}
+body .mortgage-page .mortgage-service-body {max-width:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+body .mortgage-page .mortgage-service-section {padding:clamp(16px,2.3vw,30px);margin:0;border:1px solid #d3c6b6;border-top:3px solid #94564f;background:#faf5ec;min-width:0;scroll-margin-top:100px}
+body .mortgage-page .mortgage-service-section h2 {font-size:clamp(1.35rem,2vw,2rem);margin:0 0 .8rem}
+body .mortgage-page .mortgage-service-section .mortgage-list-grid {grid-template-columns:1fr}
+body .mortgage-service-body > :is(#launch,#related,.mortgage-service-cta){grid-column:1/-1}
+@media(max-width:850px){body .mortgage-page .mortgage-service-body{grid-template-columns:1fr}}
