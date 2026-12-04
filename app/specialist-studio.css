@@ -1,0 +1,24 @@
+
+.workflow-example { --example-accent: #803b40; margin:clamp(32px,5vw,80px) auto; width:min(90%,1360px); display:grid; gap:clamp(20px,4vw,64px); align-items:start; color:#182c33; }
+.workflow-example header { position:static; height:auto; background:none; box-shadow:none; display:block; padding:0; border:0; }
+.workflow-example .example-label { color:var(--example-accent); font:700 12px/1.5 system-ui,sans-serif; text-transform:uppercase; letter-spacing:.12em; margin:0 0 12px; }
+.workflow-example h2 { color:inherit; margin:0 0 14px; font-size:clamp(1.8rem,3.4vw,3.5rem); line-height:1.06; letter-spacing:-.035em; max-width:23ch; }
+.workflow-example header>p:last-child { max-width:55ch; margin:0; font-size:1.05rem; line-height:1.55; }
+.workflow-example .example-stages { list-style:none; padding:0; margin:0; display:grid; gap:0; }
+.example-stages strong,.example-stages dt { display:block; font-weight:700; font-size:1.04rem; }
+.example-stages p,.example-stages dd { color:inherit; line-height:1.5; font-size:1rem; margin:6px 0 0; }
+@media(prefers-reduced-motion:no-preference){ a:has(img):hover img {filter:saturate(1.08)} }
+
+.mortgage-home .mortgage-service-grid{gap:clamp(18px,2.6vw,42px);background:transparent}.mortgage-service-grid .mortgage-service-card{border:0;border-top:2px solid #783b40;background:#fbf6ed;padding:18px}.mortgage-card-photo{aspect-ratio:2.1;object-fit:cover}.services-accordion-row .services-role-panel summary{display:flex;align-items:center;gap:16px}.file-thumb{width:80px;height:54px;object-fit:cover;border-radius:3px}
+ .mortgage-home .mortgage-hero{background:#f5ecdc;min-height:0;grid-template-columns:1.12fr 1fr;align-items:stretch}.mortgage-home .mortgage-hero-copy{padding:clamp(28px,5vw,88px);justify-content:center}.mortgage-home .mortgage-hero h1{font-family:Georgia,serif;font-size:clamp(2.7rem,5vw,5.6rem);line-height:1.02;letter-spacing:-.055em;max-width:17ch}.mortgage-home .mortgage-hero-art{margin:clamp(18px,3vw,46px);min-height:350px;border-radius:48% 48% 6px 6px;overflow:hidden}.mortgage-home .mortgage-hero-art figcaption{background:#412b28;color:#fff}.mortgage-home .mortgage-trust-register{margin-top:28px}.services-visual-copy h1,.mortgage-service-page h1{font-family:Georgia,serif}
+.workflow-example{grid-template-columns:1fr 1.15fr;border-block:1px solid #b79f8f;padding-block:38px}.example-stages>div{display:grid;grid-template-columns:minmax(110px,.7fr) 1.4fr;gap:14px;padding:16px 0;border-bottom:1px solid #d4bfb1}.example-stages dd{margin:0}.workflow-example h2{font-family:Georgia,serif}
+@media(max-width:760px){
+  .workflow-example,.workflow-example .example-stages{grid-template-columns:1fr}
+  .home .hero,.home.design-commerce .hero,.mortgage-home .mortgage-hero{grid-template-columns:minmax(0,1fr);gap:16px}
+  .home .hero .hero-visual,.home.design-commerce .hero-visual,.mortgage-home .mortgage-hero-art{order:0;min-height:0;height:clamp(210px,56vw,340px);width:auto;aspect-ratio:auto}
+  .home .hero .hero-copy{min-width:0}
+  .documentary-hero-home .documentary-media{border-radius:38px 8px}
+  .home .hero .hero-actions,.documentary-hero-home .hero-actions{flex-wrap:wrap}
+}
+
+.selection-guide{width:min(90%,1360px);margin:clamp(32px,5vw,78px) auto;display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:clamp(18px,3vw,52px);border-top:4px solid #803b40;padding-top:26px}.selection-guide h2{font-size:clamp(1.7rem,3vw,2.9rem);line-height:1.08;letter-spacing:-.035em;margin:0}.selection-guide h3{margin:0 0 8px;font-size:1.15rem}.selection-guide p{line-height:1.6;margin:0}@media(max-width:760px){.selection-guide{grid-template-columns:1fr}}

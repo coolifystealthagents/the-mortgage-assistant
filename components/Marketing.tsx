@@ -1,3 +1,4 @@
+import { WorkflowExample } from './WorkflowExample';
 import Image from 'next/image';
 import Link from 'next/link';
 import { site } from '@/lib/site';
@@ -65,7 +66,7 @@ export function HomePage() {
         </dl>
       </div>
       <figure className="mortgage-hero-art">
-        <Image src={site.heroImage} alt={site.heroAlt} fill priority sizes="(max-width: 900px) 100vw, 48vw" />
+        <Image src="/specialist-studio/cover.webp" alt="Architectural model on a walnut desk with residential plans" fill priority sizes="(max-width: 900px) 100vw, 48vw" />
         <figcaption><span>Mortgage operations support</span>{site.manifesto}</figcaption>
       </figure>
     </section>
@@ -85,6 +86,7 @@ export function HomePage() {
       <ServiceDesk />
       <Link className="mortgage-text-link mortgage-all-link" href="/services">Compare service scopes <ArrowIcon /></Link>
     </section>
+    <WorkflowExample />
 
     <section className="mortgage-outcomes" aria-labelledby="outcomes-title">
       <header><p className="mortgage-folio">Operational result</p><h2 id="outcomes-title">Less reconstruction. Better review.</h2></header>
