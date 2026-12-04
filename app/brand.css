@@ -49,5 +49,5 @@ body .mortgage-page .mortgage-service-body {max-width:none;display:grid;grid-tem
 body .mortgage-page .mortgage-service-section {padding:clamp(16px,2.3vw,30px);margin:0;border:1px solid #d3c6b6;border-top:3px solid #94564f;background:#faf5ec;min-width:0;scroll-margin-top:100px}
 body .mortgage-page .mortgage-service-section h2 {font-size:clamp(1.35rem,2vw,2rem);margin:0 0 .8rem}
 body .mortgage-page .mortgage-service-section .mortgage-list-grid {grid-template-columns:1fr}
-body .mortgage-service-body > :is(#launch,#related,.mortgage-service-cta){grid-column:1/-1}
+body .mortgage-service-body > .mortgage-service-cta{grid-column:1/-1}
 @media(max-width:850px){body .mortgage-page .mortgage-service-body{grid-template-columns:1fr}}
