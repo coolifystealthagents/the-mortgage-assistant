@@ -1,3 +1,4 @@
+import { handoffExamples } from "./handoff-examples";
 import './role-guide.css';
 import type { Metadata } from 'next';
 import Image from 'next/image';
@@ -57,6 +58,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   };
 
 
+  const example = handoffExamples[service.slug];
   return <main className="role-guide">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, '\\u003c') }} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd).replace(/</g, '\\u003c') }} />
@@ -81,7 +83,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       </dl>
     </div>
     <nav aria-label="Service sections" className="rg-menu"><div className="rg-wrap">
-      <a href="#overview">Overview</a><a href="#scope">Scope</a><a href="#workflow">Workflow</a><a href="#controls">Controls</a><a href="#faq">Questions</a><a href="#related">Related</a>
+      <a href="#overview">Overview</a><a href="#scope">Scope</a><a href="#workflow">Workflow</a><a href="#controls">Controls</a>{example && <a href="#example">Example handoff</a>}<a href="#faq">Questions</a><a href="#related">Related</a>
     </div></nav>
     <section id="overview" className="rg-wrap rg-band rg-lead">
       <div className="rg-head"><p className="rg-cap">Problem and audience</p><h2>Where files get held up</h2></div><div><p>{service.problem}</p></div>
@@ -105,6 +107,26 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
     <section id="scenarios" className="rg-wrap rg-band ">
       <div className="rg-head"><p className="rg-cap">Operating scenarios</p><h2>At the loan desk</h2></div><div className="rg-cases"><article className="rg-case"><h3>{service.scenarios[0].title}</h3><p>{service.scenarios[0].detail}</p></article>{service.scenarios.slice(1).map(item => <article className="rg-case" key={item.title}><h3>{item.title}</h3><p>{item.detail}</p></article>)}</div>
     </section>
+    {example && <>
+      <section id="example" className="rg-wrap rg-band">
+        <div className="rg-head">
+          <p className="rg-cap">Example handoff</p>
+          <h2>{example.title}</h2>
+        </div>
+        <div className="rg-panels">
+          <article className="rg-panel"><h3>What comes in</h3><p>{example.request}</p></article>
+          <article className="rg-panel"><h3>What the assistant does</h3><p>{example.action}</p></article>
+          <article className="rg-panel"><h3>What your team receives</h3><p>{example.handoff}</p></article>
+        </div>
+      </section>
+      <section className="rg-wrap rg-band rg-lead">
+        <div className="rg-head"><p className="rg-cap">Ongoing work</p><h2>Keeping the queue current</h2></div>
+        <div className="rg-two">
+          <div><h3>During each shift</h3><p>{example.routine}</p></div>
+          <div><h3>At the team review</h3><p>{example.review}</p></div>
+        </div>
+      </section>
+    </>}
     <section id="faq" className="rg-wrap rg-band rg-lead">
       <div className="rg-head"><p className="rg-cap">Frequently asked questions</p><h2>Before you get started</h2></div><div className="rg-questions">{service.faq.map(item => <details key={item.question}><summary>{item.question}</summary><p>{item.answer}</p></details>)}</div>
     </section>
