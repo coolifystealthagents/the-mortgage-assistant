@@ -42,7 +42,7 @@ const services: Service[] = [
       { question: 'Where should the pilot begin?', answer: 'A defined intake or open-items queue is usually a practical starting point because the source, owner, and completion evidence can be made explicit.' },
     ],
     relatedRoles: ['borrower-follow-up', 'crm-pipeline-support', 'closing-coordination'],
-    relatedContent: [{ title: 'Mortgage operations assistant vs loan processor', href: '/blog/mortgage-operations-assistant-vs-loan-processor' }, { title: 'Browse mortgage operations research', href: '/research' }],
+    relatedContent: [ { title: 'Browse mortgage operations research', href: '/research' }],
   },
   {
     slug: 'borrower-follow-up',
@@ -70,7 +70,7 @@ const services: Service[] = [
       { question: 'How is communication kept consistent?', answer: 'The client supplies approved templates, channel rules, and escalation triggers. A reviewer samples messages and updates guidance when exceptions recur.' },
     ],
     relatedRoles: ['loan-file-coordination', 'real-estate-partner-support', 'crm-pipeline-support'],
-    relatedContent: [{ title: 'Borrower question accountable routing', href: '/blog/borrower-question-accountable-routing' }, { title: 'Explore borrower experience articles', href: '/blog' }],
+    relatedContent: [ { title: 'Explore borrower experience articles', href: '/blog' }],
   },
   {
     slug: 'crm-pipeline-support',
@@ -98,7 +98,7 @@ const services: Service[] = [
       { question: 'Do we need to replace our CRM?', answer: 'No. The role is designed around the systems you designate. The initial mapping identifies which system owns each field and where conflicts go.' },
     ],
     relatedRoles: ['loan-file-coordination', 'borrower-follow-up', 'real-estate-partner-support'],
-    relatedContent: [{ title: 'Mortgage milestone timestamp reliability', href: '/research/mortgage-milestone-timestamp-reliability-study' }, { title: 'Read pipeline systems guidance', href: '/blog' }],
+    relatedContent: [ { title: 'Read pipeline systems guidance', href: '/blog' }],
   },
   {
     slug: 'closing-coordination',
@@ -126,7 +126,7 @@ const services: Service[] = [
       { question: 'Can the assistant coordinate with title or settlement?', answer: 'They can exchange approved administrative details and record confirmations, subject to client policy. Legal, disclosure, funding, and decision questions are routed to the appropriate owner.' },
     ],
     relatedRoles: ['loan-file-coordination', 'borrower-follow-up', 'real-estate-partner-support'],
-    relatedContent: [{ title: 'Closing package delivery chain', href: '/blog/closing-package-delivery-chain' }, { title: 'Closing calendar reconciliation guide', href: '/blog/closing-calendar-time-zone-reconciliation' }],
+    relatedContent: [ ],
   },
   {
     slug: 'real-estate-partner-support',
@@ -154,7 +154,7 @@ const services: Service[] = [
       { question: 'Is this a sales role?', answer: 'The scope described here is administrative communication and coordination. Any solicitation activity must be separately evaluated and governed by the client’s licensing and compliance requirements.' },
     ],
     relatedRoles: ['borrower-follow-up', 'crm-pipeline-support', 'mortgage-marketing-support'],
-    relatedContent: [{ title: 'Purchase contract amendment intake', href: '/blog/purchase-contract-amendment-intake' }, { title: 'Browse role design guidance', href: '/blog' }],
+    relatedContent: [ { title: 'Browse role design guidance', href: '/blog' }],
   },
   {
     slug: 'mortgage-marketing-support',
