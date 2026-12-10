@@ -1,0 +1,16 @@
+Outsourced Mortgage CRM Data Entry and Pipeline Maintenance
+The Mortgage Assistant
+
+Lead, borrower and referral partner record entry and cleanup in the CRM
+Pipeline stage updates, task creation and follow-up reminders aligned to loan milestones
+Duplicate removal, field standardization and periodic data quality audits
+
+Illustrative evidence to request
+A sample CRM data audit report with before-and-after record counts and a field standards checklist
+
+Review owner
+Loan processor
+The licensed mortgage professional makes credit, underwriting, disclosure and approval decisions.
+
+Contact
+https://themortgageassistant.com/contact-us

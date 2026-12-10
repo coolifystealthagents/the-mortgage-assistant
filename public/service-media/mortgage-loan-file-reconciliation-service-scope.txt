@@ -1,0 +1,16 @@
+Loan File Reconciliation and Post-Closing Cleanup Support
+The Mortgage Assistant
+
+Scope: data sets and documents compared, such as closing package, loan data tape, and conditions list
+Process: discrepancy log, review handoffs, and escalation to the decision-making lender or broker
+Deliverable: reconciliation report with open items, corrections requested, and resolution notes
+
+Illustrative evidence to request
+Sample reconciliation report (redacted) showing how mismatches between two loan file data sets are logged, assigned, and closed out, plus the typical turnaround for a batch of files
+
+Review owner
+Loan processor
+The licensed mortgage professional makes credit, underwriting, disclosure and approval decisions.
+
+Contact
+https://themortgageassistant.com/contact-us

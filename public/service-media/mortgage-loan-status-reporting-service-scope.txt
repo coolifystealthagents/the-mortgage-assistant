@@ -1,0 +1,16 @@
+Loan Status Reporting & Pipeline Tracking Support
+The Mortgage Assistant
+
+Scope of reporting: loan stage, outstanding conditions, borrower follow-up status, and closing-date tracking
+Delivery cadence and recipients: scheduled reports to loan officers, real estate partners, and borrowers, with decision authority remaining with your team
+Escalation and exception flags: stalled files, missing items, and approaching deadlines surfaced for review
+
+Illustrative evidence to request
+Sample redacted status report (stage, open conditions, next action, owner, due date) and the reporting cadence options
+
+Review owner
+Loan processor
+The licensed mortgage professional makes credit, underwriting, disclosure and approval decisions.
+
+Contact
+https://themortgageassistant.com/contact-us

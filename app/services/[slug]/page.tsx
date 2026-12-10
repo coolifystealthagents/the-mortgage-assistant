@@ -8,11 +8,11 @@ import { site } from '@/lib/site';
 import { serviceBySlug } from '@/lib/content';
 import '@/components/marketing/marketing.css';
 
-export function generateStaticParams() {
+function originalParams() {
   return site.services.map(({ slug }) => ({ slug }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+async function originalMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const service = serviceBySlug(slug);
   return service ? {
@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 
 
-export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
+async function OriginalService({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const service = serviceBySlug(slug);
   if (!service) notFound();
@@ -136,3 +136,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 <section className="rg-end"><div className="rg-wrap"><h2>Ready to scope your first file handoff?</h2><Link className="rg-action" id={`cta-services-${service.slug}-consultation`} href="/contact-us">Plan a workflow consultation ↗</Link></div></section>
   </main>;
 }
+import {serviceRecords,serviceMeta,ServiceGuide} from "../_guide/Guide";
+type ServiceProps=Parameters<typeof OriginalService>[0];
+export async function generateStaticParams(){const previous=await originalParams();return [...new Set([...previous.map(item=>item.slug),...Object.keys(serviceRecords)])].map(slug=>({slug}));}
+export async function generateMetadata(props:ServiceProps){const {slug}=await props.params;return Object.prototype.hasOwnProperty.call(serviceRecords,slug)?serviceMeta(serviceRecords[slug]):originalMetadata(props);}
+export default async function PublishedService(props:ServiceProps){const {slug}=await props.params;return Object.prototype.hasOwnProperty.call(serviceRecords,slug)?<ServiceGuide page={serviceRecords[slug]}/>:OriginalService(props);}

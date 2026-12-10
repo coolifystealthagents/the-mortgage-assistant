@@ -1,3 +1,4 @@
+import PhotoCatalog from "./_guide/Catalog";
 import type { ComponentType } from 'react';
 import type { Metadata } from 'next';
 import Image from 'next/image';
@@ -88,32 +89,7 @@ export default function ServicesPage() {
       </div>
     </section>
 
-    <section id="role-briefs" className="services-role-accordions" aria-labelledby="role-briefs-title">
-      <header><p className="mortgage-folio">Start with the workflow that needs help</p><h2 id="role-briefs-title">Eight roles. Clear ownership for each handoff.</h2><p>Choose the kind of work taking up the most time. Each option shows what the assistant handles and what your team receives.</p></header>
-      <div className="services-accordion-row">
-        {site.services.map((service, index) => {
-          const startingPoint = roleStartingPoints[service.slug];
-          return <details className="services-role-panel" key={service.slug} open={index === 0}>
-            <summary>
-              <Image className="file-thumb" src={`/specialist-studio/catalog/${service.slug}.webp`} alt="" width={160} height={108} />
-              <span className="services-role-choice-copy">
-                <span className="services-role-choice-title">{service.name}</span>
-                <span className="services-role-choice-description"><strong>Choose this when:</strong> {roleChoiceSummaries[service.slug] ?? service.short}</span>
-              </span>
-              <span className="services-role-toggle" aria-hidden="true"><span className="services-role-toggle-open">−</span><span className="services-role-toggle-closed">+</span></span>
-            </summary>
-            <div className="services-role-panel-body">
-              <div>
-                {startingPoint && <div className="services-role-start"><p className="mortgage-kicker">Start here · {startingPoint.need}</p><p>{startingPoint.signal}</p></div>}
-                <p className="mortgage-kicker">The problem</p><p>{service.problem}</p>
-                <p className="mortgage-kicker">Designed outcome</p><p>{service.outcome}</p>
-                <Link className="mortgage-button services-role-brief-link" href={`/services/${service.slug}`}>Explore the {service.name} role brief <ArrowIcon /></Link>
-              </div>
-            </div>
-          </details>;
-        })}
-      </div>
-    </section>
+    <div id="role-briefs"><PhotoCatalog/></div>
     <section className="selection-guide" aria-label="Where is the loan file waiting?">
       <h2>Where is the loan file waiting?</h2>
       <div><h3>Before closing</h3><p>If a requested document has not arrived, borrower follow-up owns the reminder. If it has arrived but is missing from the file, start with loan file coordination.</p></div>

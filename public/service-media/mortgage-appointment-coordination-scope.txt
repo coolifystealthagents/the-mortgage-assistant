@@ -1,0 +1,16 @@
+Mortgage appointment coordination
+The Mortgage Assistant
+
+Scope: scheduling, confirming, rescheduling and tracking borrower, lender and real estate partner appointments (consults, document sign-offs, closing) across the pipeline
+Process: how appointments are logged in the CRM, reminder and follow-up cadence, and handoff of notes to the licensed loan officer, who retains decision authority
+Reporting: weekly appointment status, no-show and reschedule tracking, and open-item flags tied to each loan file
+
+Illustrative evidence to request
+Sample appointment tracker or scheduling workflow (with borrower data redacted) and a sample weekly status report, plus a description of how reminders and handoffs are documented
+
+Review owner
+Loan processor
+The licensed mortgage professional makes credit, underwriting, disclosure and approval decisions.
+
+Contact
+https://themortgageassistant.com/contact-us
