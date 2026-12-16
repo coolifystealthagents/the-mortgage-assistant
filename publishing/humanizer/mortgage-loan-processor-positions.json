@@ -1,0 +1,29 @@
+{
+  "policy": "plain-language-humanizer-2026-12-08",
+  "skill_commit": "a32f24407364c74c812b43c15926d638bee1e072",
+  "before_path": "publishing/humanizer/mortgage-loan-processor-positions.before.md",
+  "before_sha256": "af7685e1d3073cbebce2bbe8aafc87e4871776e75457b2b2fb51e2e7dffda27f",
+  "audit_path": "publishing/humanizer/mortgage-loan-processor-positions.audit.md",
+  "final_sha256": "d5d395e991509ce560fe8dcc9cebc10cd418295b9763f1d51d828dde6a4bf708",
+  "passes": [
+    "humanize",
+    "audit",
+    "final_fix"
+  ],
+  "reviewed_sections": [
+    "Mortgage Loan Processor Positions",
+    "Overview of Mortgage Loan Processor Role",
+    "Current Job Market Trends for Loan Processors",
+    "Key Skills and Qualifications Required",
+    "Regional Job Opportunities: Jacksonville, FL and Sacramento, CA",
+    "Career Growth and Advancement in Mortgage Processing",
+    "Tips for Securing a Loan Processor Position",
+    "Common questions answered",
+    "What does a mortgage loan processor do?",
+    "Do you need a college degree to be a loan processor?",
+    "Where are loan processor jobs listed?"
+  ],
+  "unreviewed_sections": [],
+  "plain_language_review": true,
+  "facts_preserved": true
+}
