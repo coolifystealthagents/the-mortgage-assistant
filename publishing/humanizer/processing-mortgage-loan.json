@@ -1,0 +1,28 @@
+{
+  "policy": "plain-language-humanizer-2026-12-08",
+  "skill_commit": "a32f24407364c74c812b43c15926d638bee1e072",
+  "before_path": "publishing/humanizer/processing-mortgage-loan.before.md",
+  "before_sha256": "a53f3c8b770d8a518fdc07114f8e70f8c01da02470133af980765970cb61e2d2",
+  "audit_path": "publishing/humanizer/processing-mortgage-loan.audit.md",
+  "final_sha256": "24438211c0e591ce408b043d2bf680aa0b1783eaf78d6a0287e14f300d513c9c",
+  "passes": [
+    "humanize",
+    "audit",
+    "final_fix"
+  ],
+  "reviewed_sections": [
+    "Processing Mortgage Loan",
+    "Introduction to Mortgage Loan Processing",
+    "Step 1: Loan Application Submission",
+    "Step 2: Document Collection and Verification",
+    "Step 3: Loan Processor Responsibilities",
+    "Step 4: Communication with Underwriting and Review Teams",
+    "Step 5: Finalizing the Loan and Closing Process",
+    "Common questions answered",
+    "What are the key responsibilities of a loan processor?",
+    "How long does the mortgage loan processing typically take?"
+  ],
+  "unreviewed_sections": [],
+  "plain_language_review": true,
+  "facts_preserved": true
+}

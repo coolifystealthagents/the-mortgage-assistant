@@ -6,9 +6,9 @@ type TocItem = {
   id?: string;
 };
 
-export function ArticleToc({ items }: { items: TocItem[] }) {
+export function ArticleToc({ items, className, showBackToTop = true }: { items: TocItem[]; className?: string; showBackToTop?: boolean }) {
   return (
-    <nav className={styles.toc} aria-label="On this page">
+    <nav className={className ?? styles.toc} aria-label="On this page">
       <p className={styles.railLabel}>On this page</p>
       <ol>
         {items.map((item, index) => (
@@ -17,7 +17,7 @@ export function ArticleToc({ items }: { items: TocItem[] }) {
           </li>
         ))}
       </ol>
-      <a className={styles.backToTop} href="#article-top">Back to top</a>
+      {showBackToTop && <a className={styles.backToTop} href="#article-top">Back to top</a>}
     </nav>
   );
 }

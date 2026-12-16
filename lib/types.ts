@@ -23,7 +23,8 @@ export type Service = {
   relatedContent: ServiceLink[];
 };
 
-export type ContentSection = { heading: string; paragraphs: string[] };
+export type ContentTable = { title: string; columns: string[]; rows: string[][] };
+export type ContentSection = { heading: string; paragraphs: string[]; table?: ContentTable };
 export type BlogPost = { slug: string; title: string; description: string; category: string; publishedAt: string; readTime: string; thumbnail?: string; sections: ContentSection[]; faq: { q: string; a: string }[]; internalService: string; internalSibling: string; source: { label: string; url: string } };
 export type ResearchPost = { slug: string; title: string; summary: string; cluster: string; publishedAt: string; thumbnail?: string; finding: string; sections?: ContentSection[]; sources: { label: string; url: string }[] };
 export type SiteConfig = {
