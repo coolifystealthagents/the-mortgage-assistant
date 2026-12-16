@@ -154,3 +154,7 @@ header .brand>span{min-width:0}header nav{margin-left:auto}
 
 
 .workflow-steps,.method ol{list-style:none;padding-left:0}.workflow-steps>li:before{content:none}
+
+
+/* Contrast for editorial labels, controls and section headings */
+html:root body main > section.hero > div.hero-grid > div.hero-copy > p.intro{color:#666666!important}
