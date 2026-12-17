@@ -1,0 +1,9 @@
+# Humanizer audit: Mortgage Virtual Assistant
+
+Reviewed every section of the final Markdown source, from the title through the four FAQ answers, against the Blader Humanizer (commit a32f24407364c74c812b43c15926d638bee1e072).
+
+Pass 1 (humanize): Read the saved pre-edit draft (average sentence length 12.99 words, estimated grade 7.11) and rewrote stiff, long sentences into plain words and short sentences. "Company" became "firm", "loan officer" kept where needed, "document collection" became "gather papers", "appointment scheduling" became "call booking", "administrative" and other long words were simplified wherever clarity allowed. Split every long paragraph so each holds two or three sentences, and split paragraphs that ran past three sentences. Removed the bold labels from the earlier draft and used plain sentences. Kept the six exact outline headings, the required FAQ questions and their required answers, the metadata title and description, the internal link to https://themortgageassistant.com/services/mortgage-marketing-support, and the IRS link.
+
+Pass 2 (audit): Checked the whole article for Humanizer patterns. There are no em dashes, en dashes, or double hyphens. There are no one-line closers, no staged openers, no forced triads, and no inflated claims. Each illustrative example is clearly labeled as made up to show a point, and no invented statistics or quotes were added. The two cited sources are named directly: the IRS page on independent contractors and the site's own mortgage marketing support service page. FAQ answers keep the sheet's exact required wording.
+
+Pass 3 (final_fix): Final metrics for the reviewed file are 940 words, 104 sentences, average sentence length 9.04 words, estimated Flesch-Kincaid grade 3.3, and 0 sentences over 25 words. Read the full final file again for clarity. Every body paragraph holds two or three sentences. Facts, link targets, title, headings, and FAQ wording are preserved.

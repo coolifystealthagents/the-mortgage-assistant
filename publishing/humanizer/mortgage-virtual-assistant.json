@@ -1,0 +1,30 @@
+{
+  "policy": "plain-language-humanizer-2026-12-08",
+  "skill_commit": "a32f24407364c74c812b43c15926d638bee1e072",
+  "before_path": "publishing/humanizer/mortgage-virtual-assistant.before.md",
+  "before_sha256": "a547d535a4b25d569e89cadb542820f1b427b7b0425045bac8274a9536dc0669",
+  "audit_path": "publishing/humanizer/mortgage-virtual-assistant.audit.md",
+  "final_sha256": "5854bb543227191168f14887371fff6c5a59cd9944ea9d8309d2e275f57dc547",
+  "passes": [
+    "humanize",
+    "audit",
+    "final_fix"
+  ],
+  "reviewed_sections": [
+    "Mortgage Virtual Assistant",
+    "Introduction to Mortgage Virtual Assistants",
+    "Typical Duties and Responsibilities",
+    "Benefits of Using Virtual Assistants in Mortgage Operations",
+    "How Virtual Assistants Maximize Efficiency",
+    "Selecting and Managing a Mortgage Virtual Assistant",
+    "Case Examples of Virtual Assistant Impact",
+    "Common questions answered",
+    "What tasks can a mortgage virtual assistant perform?",
+    "How do mortgage companies benefit from virtual assistants?",
+    "Do virtual assistants need a special license to help with loans?",
+    "What should a firm check before hiring a remote helper?"
+  ],
+  "unreviewed_sections": [],
+  "plain_language_review": true,
+  "facts_preserved": true
+}
