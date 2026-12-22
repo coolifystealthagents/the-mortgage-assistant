@@ -1,3 +1,4 @@
+import { ServiceCapabilityIcon } from "./ServiceCapabilityIcon";
 import { WorkflowExample } from './WorkflowExample';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -29,7 +30,7 @@ function ServiceDesk() {
   return <div className="mortgage-service-grid">{site.services.map((service) => (
     <article className="mortgage-service-card" key={service.slug}>
       <Image className="mortgage-card-photo" src={service.image} alt={service.imageAlt} width={900} height={600} sizes="(max-width: 700px) 100vw, 33vw" />
-      <h3>{service.name}</h3>
+      <h3 style={{display:"flex",alignItems:"flex-start",gap:10}}><ServiceCapabilityIcon item={service.slug} area="home"/>{service.name}</h3>
       <p>{service.short}</p>
       <div className="mortgage-card-output"><span>Designed outcome</span>{service.outcome}</div>
       <Link className="mortgage-text-link" href={`/services/${service.slug}`}>Open the role brief <ArrowIcon /></Link>
