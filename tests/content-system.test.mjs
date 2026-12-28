@@ -46,16 +46,18 @@ test('service template renders every required decision-ready section and CTA', a
   assert.match(page, /service\.scenarios\.slice\(1\)/);
 });
 
-test('the primary role explorer includes starting cues for all eight published roles', async () => {
-  const page = await read('app/services/page.tsx');
-  const startingPoints = page.slice(page.indexOf('const roleStartingPoints:'), page.indexOf('\n};', page.indexOf('const roleStartingPoints:')));
-  const roleSlugs = [...startingPoints.matchAll(/^\s+'([^']+)':/gm)].map((match) => match[1]);
-  assert.equal(roleSlugs.length, 8);
-  assert.ok(roleSlugs.includes('mortgage-appointment-coordination'));
-  assert.ok(roleSlugs.includes('mortgage-post-closing-administration'));
-  assert.match(page, /href=\{`\/services\/\$\{service\.slug\}`\}/);
-  assert.match(page, /Explore the \{service\.name\} role brief/);
-  assert.doesNotMatch(page, /className="services-decision-list"/);
+test('the service directory preserves all 37 published role destinations', async () => {
+  const page = await read('app/services/ServiceOverview.tsx');
+  const groups = JSON.parse(await read('app/services/optimized-directory.json'));
+  const roles = groups.flatMap(group => group.items);
+  assert.equal(roles.length, 37);
+  assert.equal(new Set(roles.map(role => role.path)).size, 37);
+  for (const slug of [...expectedSlugs, 'mortgage-appointment-coordination', 'mortgage-post-closing-administration']) {
+    assert.ok(roles.some(role => role.path === '/services/' + slug));
+  }
+  assert.ok(roles.every(role => role.description && role.image));
+  assert.ok(page.includes('href={service.path}'));
+  assert.ok(page.includes('href="#service-directory"'));
 });
 
 test('mortgage marketing system is imported, responsive, and avoids disallowed treatments', async () => {
@@ -66,7 +68,9 @@ test('mortgage marketing system is imported, responsive, and avoids disallowed t
     read('app/services/[slug]/page.tsx'),
     read('components/marketing/marketing.css'),
   ]);
-  for (const route of [home, about, services, service]) assert.match(route, /marketing\/marketing\.css/);
+  assert.match(services, /ServiceOverview/);
+  assert.match(await read('app/services/ServiceOverview.tsx'), /service-overview\.module\.css/);
+  for (const route of [home, about, service]) assert.match(route, /marketing\/marketing\.css/);
   assert.match(css, /@media\(max-width:800px\)/);
   assert.match(css, /@media\(max-width:520px\)/);
   assert.match(css, /prefers-reduced-motion:reduce/);

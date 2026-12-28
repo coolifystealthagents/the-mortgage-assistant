@@ -1,0 +1,244 @@
+[
+  {
+    "name": "Loan intake & document setup",
+    "items": [
+      {
+        "path": "/services/borrower-follow-up",
+        "title": "Borrower follow up",
+        "description": "Coordinate approved borrower document follow-up and status updates.",
+        "image": "/service-overview/05d9e4e45e2d.webp"
+      },
+      {
+        "path": "/services/loan-file-setup",
+        "title": "Loan File Setup & Stacking in LOS",
+        "description": "Organize application-stage loan file records and document checklists.",
+        "image": "/service-overview/65d115057986.webp"
+      },
+      {
+        "path": "/services/mortgage-underwriting-submission-packaging-services",
+        "title": "Submission-Ready Loan File Packaging Support",
+        "description": "Assemble loan file documentation and flag missing submission inputs.",
+        "image": "/service-overview/efeb5d6121d6.webp"
+      },
+      {
+        "path": "/services/mortgage-loan-document-verification-services-outsourced",
+        "title": "Mortgage Document Verification and Discrepancy Flagging Support",
+        "description": "Compare approved document records and flag discrepancies for review.",
+        "image": "/service-overview/19ea3fc1aafc.webp"
+      },
+      {
+        "path": "/services/mortgage-verification-ordering",
+        "title": "VOE, Title & Appraisal Ordering Support",
+        "description": "Coordinate authorized verification, title and appraisal requests.",
+        "image": "/service-overview/81e1058ceeb4.webp"
+      },
+      {
+        "path": "/services/mortgage-loan-document-preparation-service",
+        "title": "Loan Document Package Preparation and File Coordination for Mortgage Teams",
+        "description": "Prepare loan document packages from approved source materials.",
+        "image": "/service-overview/127563b54a6b.webp"
+      },
+      {
+        "path": "/services/loan-file-coordination",
+        "title": "Loan file coordination",
+        "description": "Coordinate loan intake documentation and outstanding checklist items.",
+        "image": "/service-overview/db01b4576461.webp"
+      },
+      {
+        "path": "/services/loan-processing-workflow",
+        "title": "Workflow-Based Loan Processing",
+        "description": "Maintain documented processing requests, records and handoff checkpoints.",
+        "image": "/service-overview/a0d50c49445a.webp"
+      },
+      {
+        "path": "/services/mortgage-loan-processor-virtual-assistant",
+        "title": "Mortgage Processing Virtual Assistant",
+        "description": "Update processor pipeline status records and unresolved document requests.",
+        "image": "/service-overview/8ae6b186030a.webp"
+      },
+      {
+        "path": "/services/mortgage-loan-officer-administrative-assistant-virtual",
+        "title": "Virtual Administrative Support for Mortgage Loan Officers",
+        "description": "Coordinate loan officer calendars, task records and approved communications.",
+        "image": "/service-overview/52137e918773.webp"
+      },
+      {
+        "path": "/services/mortgage-loan-file-indexing-service",
+        "title": "Mortgage Loan File Indexing and Document Management Support",
+        "description": "Index loan file documents and track versions using approved standards.",
+        "image": "/service-overview/65342845ed10.webp"
+      },
+      {
+        "path": "/services/mortgage-client-onboarding-support",
+        "title": "Mortgage Borrower Onboarding Support",
+        "description": "Organize borrower intake records and approved onboarding checklists.",
+        "image": "/service-overview/d2e9c212a5eb.webp"
+      }
+    ]
+  },
+  {
+    "name": "Closing & post-closing",
+    "items": [
+      {
+        "path": "/services/trailing-documents-management",
+        "title": "Trailing Documents Processing and Custodial Support",
+        "description": "Track trailing closing documents and custody records for review.",
+        "image": "/service-overview/dd7f49a736cf.webp"
+      },
+      {
+        "path": "/services/closing-coordination",
+        "title": "Closing coordination",
+        "description": "Coordinate closing-day checklist records and appointment confirmations.",
+        "image": "/service-overview/9e97fab07f81.webp"
+      },
+      {
+        "path": "/services/mortgage-post-closing-administration",
+        "title": "Mortgage post closing administration",
+        "description": "Organize post-closing administrative records and outstanding tasks.",
+        "image": "/service-overview/ecb24233cc0e.webp"
+      },
+      {
+        "path": "/services/missing-closing-package-follow-up",
+        "title": "Missing Closing Package Follow-Up and Collateral Shipping",
+        "description": "Track missing closing packages and approved collateral delivery records.",
+        "image": "/service-overview/7b4b59206068.webp"
+      },
+      {
+        "path": "/services/mortgage-status-updates",
+        "title": "Borrower & Agent Status Updates and Closing Coordination",
+        "description": "Prepare approved borrower and agent status communications.",
+        "image": "/service-overview/78bb079d0eb5.webp"
+      },
+      {
+        "path": "/services/transaction-coordinator-services",
+        "title": "Real Estate Transaction Coordinator Services",
+        "description": "Coordinate transaction documents and deadlines for qualified review.",
+        "image": "/service-overview/e8ccbe967b96.webp"
+      },
+      {
+        "path": "/services/mortgage-loan-file-reconciliation-service",
+        "title": "Loan File Reconciliation and Post-Closing Cleanup Support",
+        "description": "Compare approved post-closing file records and flag unresolved differences.",
+        "image": "/service-overview/9e8baf0d26e5.webp"
+      }
+    ]
+  },
+  {
+    "name": "Conditions, controls & exceptions",
+    "items": [
+      {
+        "path": "/services/mortgage-condition-tracking",
+        "title": "Underwriting Condition Collection & Tracking",
+        "description": "Track underwriting conditions and outstanding document requests.",
+        "image": "/service-overview/8e9c77854b63.webp"
+      },
+      {
+        "path": "/services/mortgage-operations-workflow-documentation-services-outsourced",
+        "title": "Mortgage Operations Support to Control Staffing Costs Without Losing Oversight",
+        "description": "Document mortgage workflows, handoffs and review responsibilities.",
+        "image": "/service-overview/faf4f491c49a.webp"
+      },
+      {
+        "path": "/services/mortgage-loan-file-compliance-checks",
+        "title": "Mortgage Loan File Compliance Review Support",
+        "description": "Compile loan file documentation and prepare compliance checklist records.",
+        "image": "/service-overview/67dbfb9587a4.webp"
+      },
+      {
+        "path": "/services/mortgage-loan-file-error-correction-services-outsourced",
+        "title": "Outsourced Loan File Error Correction & Re-Verification Support",
+        "description": "Document file discrepancies and prepare corrections for authorized review.",
+        "image": "/service-overview/4df7b942b0cc.webp"
+      },
+      {
+        "path": "/services/mortgage-loan-file-exception-handling-services",
+        "title": "Loan File Exception Handling & Cure Tracking Support",
+        "description": "Maintain exception logs and coordinate evidence follow-up for reviewers.",
+        "image": "/service-overview/dcfe902e4585.webp"
+      },
+      {
+        "path": "/services/outsourced-mortgage-quality-control-audit-support-services",
+        "title": "Pre-Closing File Audit and QC Review Worksheet Support",
+        "description": "Compile sampled file evidence and pre-closing quality review worksheets.",
+        "image": "/service-overview/522c02eb8632.webp"
+      },
+      {
+        "path": "/services/mortgage-loan-file-audit-trail-management-service",
+        "title": "Loan File Audit Trail and Documentation Tracking Support",
+        "description": "Maintain source-linked audit trails and documentation version records.",
+        "image": "/service-overview/2c9a55dbbc41.webp"
+      },
+      {
+        "path": "/services/mortgage-loan-file-retention-management-service",
+        "title": "Mortgage Loan File Retention and Records Organization Support",
+        "description": "Organize loan file retention records within authorized retention procedures.",
+        "image": "/service-overview/4cb3fd00cbdf.webp"
+      }
+    ]
+  },
+  {
+    "name": "Pipeline & partner support",
+    "items": [
+      {
+        "path": "/services/crm-pipeline-support",
+        "title": "Crm pipeline support",
+        "description": "Maintain approved CRM and post-funding follow-up records.",
+        "image": "/service-overview/ddd4b2465c89.webp"
+      },
+      {
+        "path": "/services/real-estate-partner-support",
+        "title": "Real estate partner support",
+        "description": "Coordinate approved partner updates and route unanswered questions.",
+        "image": "/service-overview/ae740d94b8e7.webp"
+      },
+      {
+        "path": "/services/mortgage-marketing-support",
+        "title": "Mortgage marketing support",
+        "description": "Prepare mortgage marketing assets and publication records for approval.",
+        "image": "/service-overview/04b1a8f90269.webp"
+      },
+      {
+        "path": "/services/mortgage-appointment-coordination",
+        "title": "Mortgage appointment coordination",
+        "description": "Coordinate approved mortgage appointment requests and confirmations.",
+        "image": "/service-overview/3d53d59cc607.webp"
+      },
+      {
+        "path": "/services/mortgage-loan-status-reporting-service",
+        "title": "Loan Status Reporting & Pipeline Tracking Support",
+        "description": "Compile loan status reports and track outstanding pipeline actions.",
+        "image": "/service-overview/8b5ebccc8c29.webp"
+      },
+      {
+        "path": "/services/mortgage-referral-partner-newsletter-services",
+        "title": "Mortgage Referral Partner Newsletter Production & Distribution Reporting",
+        "description": "Prepare approved referral newsletters and distribution records.",
+        "image": "/service-overview/c86d7b4d967a.webp"
+      },
+      {
+        "path": "/services/outsourced-mortgage-crm-data-entry-services",
+        "title": "Outsourced Mortgage CRM Data Entry and Pipeline Maintenance",
+        "description": "Enter verified borrower and lead records in approved mortgage CRM fields.",
+        "image": "/service-overview/8bd1ebefb5c4.webp"
+      },
+      {
+        "path": "/services/outsourced-mortgage-email-campaign-management-services",
+        "title": "Outsourced Email Campaign Management for Loan Officers",
+        "description": "Coordinate approved email campaign schedules and distribution records.",
+        "image": "/service-overview/d68e34f73063.webp"
+      },
+      {
+        "path": "/services/mortgage-social-media-management-services-for-loan-officers",
+        "title": "Mortgage Social Media and Content Support for Loan Officers",
+        "description": "Maintain approved social content calendars and publication handoffs.",
+        "image": "/service-overview/208d2d4308e8.webp"
+      },
+      {
+        "path": "/services/mortgage-loan-officer-workload-management",
+        "title": "Loan Officer Workload Support",
+        "description": "Track loan officer workload, recurring administrative tasks and handoffs.",
+        "image": "/service-overview/3ea6521fdcf1.webp"
+      }
+    ]
+  }
+]
