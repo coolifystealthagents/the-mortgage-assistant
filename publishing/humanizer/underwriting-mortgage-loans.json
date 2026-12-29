@@ -1,0 +1,30 @@
+{
+  "policy": "plain-language-humanizer-2026-12-08",
+  "skill_commit": "a32f24407364c74c812b43c15926d638bee1e072",
+  "before_path": "publishing/humanizer/underwriting-mortgage-loans.before.md",
+  "before_sha256": "e4f17758dd4eae50161d94287214b33bb479014a16c535740ee95ca0838fd313",
+  "audit_path": "publishing/humanizer/underwriting-mortgage-loans.audit.md",
+  "final_sha256": "68138370fcdd0efaadcba207912848a4ac444e388dacf248d7e811b7a4d96b2a",
+  "passes": [
+    "humanize",
+    "audit",
+    "final_fix"
+  ],
+  "reviewed_sections": [
+    "Underwriting Mortgage Loans",
+    "What Is Mortgage Underwriting?",
+    "The Underwriting Process Step-by-Step",
+    "Key Criteria Underwriters Evaluate",
+    "Typical Timeline for Mortgage Underwriting",
+    "Common Challenges and How to Address Them",
+    "The Role of Underwriting in Loan Approval",
+    "Common questions answered",
+    "How long does mortgage underwriting usually take?",
+    "What factors do underwriters consider when approving a loan?",
+    "What are underwriting conditions?",
+    "Can I help the loan file move faster?"
+  ],
+  "unreviewed_sections": [],
+  "plain_language_review": true,
+  "facts_preserved": true
+}
