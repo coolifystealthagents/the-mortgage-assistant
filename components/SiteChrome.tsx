@@ -51,7 +51,7 @@ export function Header() {
   return (
     <>
       <header data-site-header="sticky" className="site-header">
-        <Link className="brand" href="/" aria-label={`${site.name} home`}>
+        <Link className="brand" href="/">
           <Image src="/logo.svg" alt="" width={42} height={42} priority />
           <span>{site.name}<small className="standard-brand-credit">Powered by Stealth Agents</small></span>
         </Link>
@@ -81,7 +81,7 @@ export function Footer() {
     <footer data-site-footer="true" className="site-footer">
       <div className="footer-main">
         <div className="footer-brand-column">
-          <Link className="footer-brand" href="/" aria-label={`${site.name} home`}>
+          <Link className="footer-brand" href="/">
             <Image src="/logo.svg" alt={`${site.name} logo`} width={48} height={48} />
             <span>{site.name}<small>Powered by Stealth Agents</small></span>
           </Link>
