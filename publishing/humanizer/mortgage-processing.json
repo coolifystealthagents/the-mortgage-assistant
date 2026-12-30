@@ -1,0 +1,30 @@
+{
+  "policy": "plain-language-humanizer-2026-12-08",
+  "skill_commit": "a32f24407364c74c812b43c15926d638bee1e072",
+  "before_path": "publishing/humanizer/mortgage-processing.before.md",
+  "before_sha256": "0bfdef4cbe588379af5ab421f26132de70bae2682ad89262cb7886c4bfcc5a44",
+  "audit_path": "publishing/humanizer/mortgage-processing.audit.md",
+  "final_sha256": "0c3aa4b60653f6e4977e160062f1b8bb3468ebafdbc84166657394eafd809d31",
+  "passes": [
+    "humanize",
+    "audit",
+    "final_fix"
+  ],
+  "reviewed_sections": [
+    "Mortgage Processing",
+    "Introduction to Mortgage Processing Services",
+    "Key Components of Mortgage Loan Processing",
+    "Importance of Accurate File Reconstruction",
+    "Review Processes to Ensure Compliance and Accuracy",
+    "Maintaining Decision Authority in Processing",
+    "Contractual and Service Considerations in Mortgage Processing",
+    "Common questions answered",
+    "What is mortgage processing?",
+    "How long does mortgage processing take?",
+    "What does a processor not decide?",
+    "How can buyers help?"
+  ],
+  "unreviewed_sections": [],
+  "plain_language_review": true,
+  "facts_preserved": true
+}
