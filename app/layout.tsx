@@ -8,6 +8,7 @@ import './globals.css';
 import "./site-chrome-fixes.css";
 import "./specialist-studio.css";
 import "./brand.css";
+import "./typography.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(`https://${site.domain}`),

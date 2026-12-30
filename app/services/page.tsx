@@ -14,5 +14,5 @@ export const metadata: Metadata = {
 };
 
 export default function ServicesPage() {
-  return <main><ServiceOverview/></main>;
+  return <main data-typography-page="services"><ServiceOverview/></main>;
 }
